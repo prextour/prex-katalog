@@ -14,7 +14,7 @@ SITE = "https://www.prextour.com/"
 CRUISE = SITE + "yurt-disi-turlari/cruise-turlari"
 JAPAN = SITE + "vizesiz-turlar/japonya-kore-turlari"
 EXCL = SITE + "populer-turlar/exclusive-yurt-disi-turlari"
-OZEL = SITE + "yurt-disi-turlari/ozel-donem-turlari"
+OZEL = SITE + "yurt-disi-turlari/egzotik-turlar"   # Balayı -> Egzotik Turlar
 WA = "https://wa.me/905383407739"
 def wa(t): return WA + "?text=" + urllib.parse.quote(t)
 def cat(dest=None): return CAT + ("#dest=" + urllib.parse.quote(dest) if dest else "")
@@ -59,7 +59,7 @@ s = re.sub(r'<a class="tak-cta" href="[^"]*" target="_blank">Bilgi Al →</a>', 
 bk = [("Kıbrıs Turları", wa("Kıbrıs turları hakkında bilgi almak istiyorum.")),   # sitede Kıbrıs kategorisi yok
       ("Avrupa Turları", SITE + "yurt-disi-turlari/avrupa-turlari"),
       ("Uzak Doğu Turları", SITE + "yurt-disi-turlari/uzak-dogu-turlari"),
-      ("Orta Doğu Turları", cat("Afrika & Orta Doğu")),                                # sitede birleşik kategori yok -> katalog filtresi
+      ("Orta Doğu Turları", SITE + "orta-dogu-turlari"),
       ("Tüm Destinasyonlar", cat())]
 it3 = iter(bk)
 def bk_sub(m):
@@ -141,7 +141,8 @@ s = re.sub(r'<div class="tadk rev d\d">', lambda m: m.group(0) + f'<a class="car
 s = s.replace("max-width:min(560px,92%)", "max-width:min(300px,70%)")
 
 # 7d) Metin düğümleri: Ξ -> üç düz çizgi (CSS), İngilizce sözcükler lang=en (büyük harfte İ yerine I)
-XI = '<span class="prex-e" role="img" aria-label="E"></span>'
+XI = '<span class="prex-e" role="img" aria-label="E">E</span>'   # metin "E" (kopyala/ara/harf aralığı doğal), görünüm CSS ile üç ince çizgi
+s = s.replace('<span aria-hidden="true" class="prex-e"></span>', XI)
 EN = re.compile(r"\b(Cruise|CRUISE|Premium|PREMIUM|Exclusive|EXCLUSIVE|Elite|ELITE|Experience|Business|Concierge|Caribbean)\b")
 parts = re.split(r"(<[^>]+>)", s); out = []; skip = 0
 for p in parts:
