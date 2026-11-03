@@ -1,0 +1,47 @@
+/* ===== V2 düzeltmeleri ===== */
+/* Mobilde yan kaydırma: dekoratif orb'lar ekran dışına taşıyordu */
+html,body{overflow-x:hidden;overflow-x:clip}
+.hero,.hero *{max-width:100%}
+.orb{max-width:100vw}
+/* Animasyon güvenliği: JS yoksa / yazdırmada / hareket azaltılmışsa içerik görünür kalsın */
+html:not(.js) .rev,html:not(.js) .rl,html:not(.js) .rr{opacity:1!important;transform:none!important}
+@media print,(prefers-reduced-motion:reduce){.rev,.rl,.rr{opacity:1!important;transform:none!important;transition:none!important}}
+/* Okunabilirlik: 6.5–8.5px yazılar en az 10–11px */
+.sl{font-size:10px}
+.kb,.tak-lbl,.ill{font-size:10px}
+.nm a,.nc{font-size:10.5px}
+.badge,.eco-b,.bal-b,.btag,.blc{font-size:10px}
+.etk,.kc,.tak-dest,.tak-cta,.yv,.bla{font-size:10.5px}
+.hey{font-size:10.5px;color:#7fe3ea}
+.cta-sub,.btn-t,.btn-s,.btn-k{font-size:10.5px}
+.blm{font-size:11px}
+/* Düşük kontrastlı hero/footer metinleri */
+.hon span{font-size:10.5px;color:rgba(255,255,255,.78)}
+.cta-sub{color:rgba(255,255,255,.7)}
+.ft{font-size:10.5px;color:rgba(255,255,255,.62)}
+.fr{font-size:10.5px;color:rgba(255,255,255,.62)}
+.fr a,.cta a[href^=mailto],.ill+div a{color:var(--a2)}
+.obx span{color:rgba(255,255,255,.72)}
+.cm{opacity:1;color:rgba(255,255,255,.75)}
+/* "PRΞX ELITE" rozetinde Ξ harfi yazıya biniyordu */
+.badge .prex-word{gap:.14em;margin-right:.14em}
+.badge .prex-e{width:.6em;margin:0 .1em}
+/* Destinasyon kartları artık bağlantı */
+.bk{cursor:pointer}
+.bk-link{position:absolute;inset:0;z-index:5}
+.bk-link:focus-visible{outline:2px solid var(--g2);outline-offset:-4px}
+/* Yeni katalog düğmeleri */
+.btn-k{display:inline-flex;align-items:center;padding:14px 28px;background:var(--g);color:#1a1100;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:.3s}
+.btn-k:hover{background:var(--g2)}
+.btn-kat{display:inline-block;margin:14px 0 0 14px;padding:15px 26px;border:1px solid var(--g);color:var(--g);font-size:10.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:.3s}
+.btn-kat:hover{background:var(--g);color:#1a1100}
+@media(max-width:700px){.btn-kat{margin:12px 0 0}}
+a:focus-visible,button:focus-visible{outline:2px solid var(--g2);outline-offset:3px}
+
+/* Sabit fiyat yok: kampanya kartı alt metni */
+.kf{font-size:clamp(17px,1.5vw,21px);line-height:1.3}
+.kf small{display:block;margin-top:2px}
+.blog-all{text-align:center;margin-top:34px}
+.blog-all .bla{display:inline-block;padding:12px 26px;border:1px solid var(--g);color:var(--g)}
+.blog-all .bla:hover{background:var(--g);color:#1a1100}
+.blk .iw img{width:100%;height:100%;object-fit:cover}
