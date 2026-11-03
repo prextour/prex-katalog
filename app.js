@@ -5,7 +5,7 @@ const CFG = {
   wa: '905383407739',
   agents: 'data/agents.json',          // {"KOD": "Acente Adı"} — şimdilik boş/örnek; ileride API'ye bağlanır
   pageSize: 24,
-  analytics: '',                      // GA4 ölçüm kimliği (G-XXXXXXXXXX) veya GTM kapsayıcısı (GTM-XXXXXXX); boşsa hiçbir şey yüklenmez
+  analytics: 'GTM-PMPW69MR',          // GTM kapsayıcısı (içinde GA4 G-EJJNPCXTCY etiketi var); boşsa hiçbir şey yüklenmez. GA4 kimliği doğrudan da yazılabilir ama GTM ile birlikte kullanılmamalı (çift sayım)
 };
 const $ = (s, r = document) => r.querySelector(s);
 const el = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstElementChild; };
@@ -272,7 +272,7 @@ const favMsg = (items) => `Merhaba, şu turlar hakkında teklif almak istiyorum:
 function printOffer() {
   const items = [...fav].map(id => BY[id]).filter(Boolean);
   const nm = agent?.name || 'PREXTOUR';
-  $('#printSheet').innerHTML = `<div class="ps-head">${agent?.logo ? `<img src="${agent.logo}" alt="">` : `<h1>${esc(nm)}</h1>`}<div style="text-align:right;font-size:12px">Tur teklifi<br>${new Date().toLocaleDateString('tr-TR')}</div></div>` +
+  $('#printSheet').innerHTML = `<div class="ps-head">${agent?.logo ? `<img src="${agent.logo}" alt="">` : `<img src="logo-prextour.png" alt="PREXTOUR" style="height:44px">`}<div style="text-align:right;font-size:12px">Tur teklifi<br>${new Date().toLocaleDateString('tr-TR')}</div></div>` +
     items.map(t => `<div class="ps-item"><img src="${esc(t.img)}" alt=""><div><h2>${esc(t.title)}</h2><p>${esc(t.from)} çıkışlı · ${t.nights} gece / ${t.days} gün · ${esc(t.hotel)}</p><p>Kalkışlar: ${t.dates.slice(0, 8).map(d => fdate(d.s, 1)).join(', ')}${t.dates.length > 8 ? '…' : ''}</p></div><b>${fmoney(t.price)} €</b></div>`).join('') +
     `<p class="ps-foot">Fiyatlar kişi başı, çift kişilik odada başlangıç fiyatıdır; kalkış tarihine göre değişebilir. Teklif bilgilendirme amaçlıdır.</p>`;
   setTimeout(() => window.print(), 250);
@@ -360,12 +360,6 @@ function bindUI() {
   agentUI(); syncFav(); drawCmpBar(); priceOut();
 
   document.addEventListener('click', async (e) => {
-    const lk = e.target.closest('a[href]');
-    if (lk) {
-      const u = lk.href;
-      if (u.includes('wa.me')) track('generate_lead', { method: 'whatsapp' });
-      else if (u.startsWith(CFG.site)) { const id = u.slice(CFG.site.length + 1).split('?')[0]; track('select_item', { item_id: id, has_date: u.includes('tarih=') }); }
-    }
     const t = e.target.closest('[data-k],[data-open],[data-fav],[data-cmp],[data-day],[data-cal],[data-close],[data-share],[data-copyfav],[data-print],#agIn,#agOut');
     if (!t) return;
     const d = t.dataset;
