@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tur Kataloğu · PREXTOUR</title>
+<meta name="description" content="PREXTOUR güncel tur kataloğu: kalkış tarihleri, fiyatlar ve programlar tek sayfada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="PREXTOUR Katalog"><span class="brand-mark">P</span><span>PREX<b>TOUR</b></span></a>
+  <nav class="top-actions">
+    <button class="pill ghost" id="btnAgent"><svg><use href="#i-user"/></svg><span id="agentLabel">Acente girişi</span></button>
+    <button class="pill gold" id="btnFav"><svg><use href="#i-heart"/></svg><span>Seçimlerim</span><em id="favCount" hidden>0</em></button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+  <div class="hero-in">
+    <p class="eyebrow">Güncel kalkışlar · Anlık fiyatlar</p>
+    <h1>Bir sonraki rotanı <em>seç.</em></h1>
+    <p class="lede">Yurt dışı turlarımızın tüm kalkış tarihleri ve fiyatları, her gün güncellenen tek kataloğda.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</section>
+
+<section class="bar" id="bar">
+  <div class="bar-row">
+    <label class="search"><svg><use href="#i-search"/></svg>
+      <input id="q" type="search" placeholder="Şehir veya tur ara…" autocomplete="off">
+    </label>
+    <div class="seg" role="tablist" aria-label="Görünüm">
+      <button class="on" data-view="grid" role="tab"><svg><use href="#i-grid"/></svg><span>Kartlar</span></button>
+      <button data-view="cal" role="tab"><svg><use href="#i-cal"/></svg><span>Takvim</span></button>
+    </div>
+    <button class="pill ghost" id="btnFilters"><svg><use href="#i-sliders"/></svg><span>Filtreler</span><em id="fCount" hidden>0</em></button>
+  </div>
+  <div class="chips" id="destChips" aria-label="Destinasyon"></div>
+  <div class="chips months" id="monthChips" aria-label="Ay"></div>
+</section>
+
+<main class="wrap">
+  <div class="result-head">
+    <p id="resultInfo" aria-live="polite"></p>
+    <label class="sort">Sırala
+      <select id="sort">
+        <option value="date">En yakın tarih</option>
+        <option value="priceAsc">Fiyat: düşükten yükseğe</option>
+        <option value="priceDesc">Fiyat: yüksekten düşüğe</option>
+        <option value="nights">Süre: kısadan uzuna</option>
+        <option value="dates">Çok kalkışlı önce</option>
+      </select>
+    </label>
+  </div>
+  <section id="calView" hidden></section>
+  <section id="grid" class="grid"></section>
+  <div id="empty" class="empty" hidden>
+    <svg><use href="#i-compass"/></svg>
+    <h3>Bu kriterlere uygun tur bulamadık</h3>
+    <p>Filtreleri gevşetmeyi deneyin ya da bize yazın, sizin için ayarlayalım.</p>
+    <button class="pill gold" id="btnReset">Filtreleri temizle</button>
+  </div>
+  <div id="sentinel" aria-hidden="true"></div>
+</main>
+
+<footer class="foot">
+  <p>Fiyatlar kişi başı, çift kişilik odada ve avro (€) cinsindendir; kalkışa göre değişebilir. Kesin fiyat ve müsaitlik rezervasyon sayfasında gösterilir.</p>
+  <p id="updated"></p>
+</footer>
+
+<a class="wa-fab" id="waFab" target="_blank" rel="noopener" aria-label="WhatsApp ile yazın"><svg><use href="#i-wa"/></svg></a>
+<div class="toast" id="toast" role="status"></div>
+
+<!-- Filtreler -->
+<dialog id="dlgFilters" class="sheet">
+  <form method="dialog" class="sheet-in">
+    <header><h2>Filtreler</h2><button class="x" value="close" aria-label="Kapat">×</button></header>
+    <div class="f-block"><h3>Kalkış şehri</h3><div class="chips wrapchips" id="fFrom"></div></div>
+    <div class="f-block"><h3>Süre</h3><div class="chips wrapchips" id="fNights"></div></div>
+    <div class="f-block"><h3>En yüksek fiyat <b id="priceOut"></b></h3><input type="range" id="fPrice" min="0" max="100" step="50"></div>
+    <div class="f-block"><h3>Özel dönem ve özellikler</h3><div class="chips wrapchips" id="fTags"></div></div>
+    <div class="f-block"><h3>Havayolu</h3><div class="chips wrapchips" id="fAir"></div></div>
+    <footer><button type="button" class="pill ghost" id="fClear">Temizle</button><button class="pill gold" value="ok" id="fApply">Sonuçları göster</button></footer>
+  </form>
+</dialog>
+
+<!-- Tur detayı -->
+<dialog id="dlgTour" class="modal"><div id="tourBody"></div></dialog>
+
+<!-- Seçimlerim / teklif -->
+<dialog id="dlgFav" class="modal narrow"><div id="favBody"></div></dialog>
+
+<!-- Karşılaştır -->
+<dialog id="dlgCmp" class="modal wide"><div id="cmpBody"></div></dialog>
+
+<!-- Acente -->
+<dialog id="dlgAgent" class="modal narrow"><div id="agentBody"></div></dialog>
+
+<div class="cmp-bar" id="cmpBar" hidden>
+  <span id="cmpTxt"></span>
+  <button class="pill gold" id="cmpGo">Karşılaştır</button>
+  <button class="x" id="cmpClear" aria-label="Temizle">×</button>
+</div>
+
+<!-- Yazdırma / PDF teklif sayfası -->
+<div id="printSheet" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.3-9A5.2 5.2 0 0 1 12 6.6 5.2 5.2 0 0 1 21.3 11C19 15.6 12 20 12 20Z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="m21 3-9.5 9.5M21 3l-6.5 18-3-8.5L3 9.5 21 3Z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18V6M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></symbol>
+  <symbol id="i-compare" viewBox="0 0 24 24"><path d="M8 4v16M16 4v16M4 8l4-4 4 4M12 16l4 4 4-4"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7" rx="1"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.200 1 2.200 1.300 2.500 1.500.3.1.5.1.7-.1l.9-1.100c.2-.3.4-.2.700-.1l2 .9c.3.1.5.2.6.3.1.2.1.700-.1 1.300Z"/></symbol>
+</svg>
+<script src="app.js"></script>
+</body>
+</html>
