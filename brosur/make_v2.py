@@ -9,7 +9,12 @@ OUT = Path(__file__).parent / "PREXTOUR-BROSCHURE-V3.html"
 POSTS = Path(__file__).parent / "blog-posts.json"
 PUBLIC = Path(__file__).parent.parent / "public" / "brosur" / "index.html"
 CAT = "https://katalog.prextour.com/"
-MAIL = "info@prex.com.tr"
+MAIL = "info@prextour.com"
+SITE = "https://www.prextour.com/"
+CRUISE = SITE + "yurt-disi-turlari/cruise-turlari"
+JAPAN = SITE + "vizesiz-turlar/japonya-kore-turlari"
+EXCL = SITE + "populer-turlar/exclusive-yurt-disi-turlari"
+OZEL = SITE + "yurt-disi-turlari/ozel-donem-turlari"
 WA = "https://wa.me/905383407739"
 def wa(t): return WA + "?text=" + urllib.parse.quote(t)
 def cat(dest=None): return CAT + ("#dest=" + urllib.parse.quote(dest) if dest else "")
@@ -32,8 +37,8 @@ s = re.sub(r'<script data-cfasync="false" src="/cdn-cgi/scripts/[^"]*"></script>
 
 # 3) Kampanya kartları: sabit fiyat kaldırıldı -> katalog / WhatsApp
 camp = [
-    ("Akdeniz Cruise Turu", "Güncel fiyat için <small>WhatsApp'tan sorun</small>", "WhatsApp ile Sor →", wa("Akdeniz Cruise Turu hakkında güncel fiyat ve tarih bilgisi almak istiyorum.")),
-    ("Japonya Sakura Turu", "Güncel fiyat ve tarihler <small>katalogda</small>", "Katalogda Gör →", cat("Japonya & Kore")),
+    ("Akdeniz Cruise Turu", "Güncel fiyat ve tarihler <small>cruise turlarında</small>", "Cruise Turlarını Gör →", CRUISE),
+    ("Japonya Sakura Turu", "Güncel fiyat ve tarihler <small>Japonya turlarında</small>", "Japonya Turlarını Gör →", JAPAN),
     ("Kıbrıs Paketi", "Güncel fiyat için <small>WhatsApp'tan sorun</small>", "WhatsApp ile Sor →", wa("Kıbrıs Paketi hakkında güncel fiyat ve tarih bilgisi almak istiyorum.")),
 ]
 it = iter(camp)
@@ -43,21 +48,18 @@ def camp_sub(m):
     return (f'<div class="kf">{kf}</div>\n<a class="kc" href="{href}"{ext}>{label}</a>')
 s = re.sub(r'<div class="kf">€ [^<]*<small>/ kişi başı</small></div>\s*<a class="kc" href="[^"]*"[^>]*>WhatsApp ile Sor →</a>', camp_sub, s)
 
-# 4) Sezon kartları: katalogda filtreli sayfaya (Yunanistan, İtalya, Japonya); cruise → WhatsApp
-tak = [("Yunanistan & Adalar", None), ("İtalya", None), ("Japonya & Kore", None), (None, "Akdeniz Cruise Turları")]
+# 4) Sezon kartları: sitedeki ilgili kategori sayfaları (cruise doğrudan cruise turları)
+tak = [SITE + "yurt-disi-turlari/yunanistan-turlari", SITE + "yurt-disi-turlari/italya-turlari", JAPAN, CRUISE]
 it2 = iter(tak)
 def tak_sub(m):
-    dest, wtxt = next(it2)
-    if dest:
-        return f'<a class="tak-cta" href="{cat(dest)}" target="_blank" rel="noopener">Güncel Turları Gör →</a>'
-    return f'<a class="tak-cta" href="{wa(wtxt + " hakkında bilgi almak istiyorum.")}" target="_blank" rel="noopener">Bilgi Al →</a>'
+    return f'<a class="tak-cta" href="{next(it2)}" target="_blank" rel="noopener">Güncel Turları Gör →</a>'
 s = re.sub(r'<a class="tak-cta" href="[^"]*" target="_blank">Bilgi Al →</a>', tak_sub, s)
 
 # 5) Destinasyon kartları tıklanabilir (kartın tamamını kaplayan bağlantı)
-bk = [("Kıbrıs Turları", wa("Kıbrıs turları hakkında bilgi almak istiyorum.")),
-      ("Avrupa Turları", cat("Çok Ülkeli Avrupa")),
-      ("Uzak Doğu Turları", cat("Japonya & Kore")),
-      ("Orta Doğu Turları", cat("Dubai & Körfez")),
+bk = [("Kıbrıs Turları", wa("Kıbrıs turları hakkında bilgi almak istiyorum.")),   # sitede Kıbrıs kategorisi yok
+      ("Avrupa Turları", SITE + "yurt-disi-turlari/avrupa-turlari"),
+      ("Uzak Doğu Turları", SITE + "yurt-disi-turlari/uzak-dogu-turlari"),
+      ("Orta Doğu Turları", cat("Afrika & Orta Doğu")),                                # sitede birleşik kategori yok -> katalog filtresi
       ("Tüm Destinasyonlar", cat())]
 it3 = iter(bk)
 def bk_sub(m):
@@ -110,6 +112,49 @@ head_add = f'''<script>document.documentElement.classList.add('js')</script>
 <meta property="og:image" content="{CAT}og.jpg"><meta name="twitter:card" content="summary_large_image">
 '''
 s = s.replace("</head>", head_add + "<style id=\"v2\">" + Path(__file__).with_name("v2.css").read_text(encoding="utf8") + "</style>\n</head>", 1)
+
+# 7b) Diğer tıklanabilir alanlar: hero çipleri, hizmet kartları, cruise rotaları, tadım turları
+def chip(m):
+    cls, lang, txt = m.group(1), m.group(2) or "", m.group(3)
+    t = re.sub(r"<[^>]+>", "", txt).strip().upper()
+    href = {"EXCLUSIVE": EXCL, "CRUISE": CRUISE, "BALAYI": OZEL, "PREMIUM": SITE + "populer-turlar"}.get(t)
+    if "ELITE" in t: href = "#elite"
+    if not href: return m.group(0)
+    ext = "" if href.startswith("#") else ' target="_blank" rel="noopener"'
+    return f'<a class="{cls}"{lang} href="{href}"{ext}>{txt}</a>'
+s = re.sub(r'<div class="(badge(?: enfix)?)"( lang="en")?>(.*?)</div>', chip, s, flags=re.S)
+
+svc = iter([EXCL, None, OZEL, "#elite"])
+def svc_sub(m):
+    href = next(svc)
+    if not href: return m.group(0)
+    ext = "" if href.startswith("#") else ' target="_blank" rel="noopener"'
+    return m.group(0) + f'<a class="card-link" href="{href}"{ext} aria-label="Turları gör"></a>'
+s = re.sub(r'<div class="tk rev d\d">', svc_sub, s)
+
+s = s.replace('<li><div class="cd"></div>', f'<li><a class="li-link" href="{CRUISE}" target="_blank" rel="noopener" aria-label="Cruise turları"></a><div class="cd"></div>')
+
+tad = iter([SITE + "yurt-disi-turlari/italya-turlari", SITE + "yurt-disi-turlari/uzak-dogu-turlari", SITE + "yurt-disi-turlari/dubai-turlari", SITE + "yurt-disi-turlari/benelux-paris-turlari"])
+s = re.sub(r'<div class="tadk rev d\d">', lambda m: m.group(0) + f'<a class="card-link" href="{next(tad)}" target="_blank" rel="noopener" aria-label="Turları gör"></a>', s)
+
+# 7c) Elite logosu küçük
+s = s.replace("max-width:min(560px,92%)", "max-width:min(300px,70%)")
+
+# 7d) Metin düğümleri: Ξ -> üç düz çizgi (CSS), İngilizce sözcükler lang=en (büyük harfte İ yerine I)
+XI = '<span class="prex-e" role="img" aria-label="E"></span>'
+EN = re.compile(r"\b(Cruise|CRUISE|Premium|PREMIUM|Exclusive|EXCLUSIVE|Elite|ELITE|Experience|Business|Concierge|Caribbean)\b")
+parts = re.split(r"(<[^>]+>)", s); out = []; skip = 0
+for p in parts:
+    if p.startswith("<"):
+        tl = p.lower()
+        if tl.startswith(("<script", "<style", "<title")): skip += 1
+        elif tl.startswith(("</script", "</style", "</title")): skip = max(0, skip - 1)
+        out.append(p)
+    elif skip or not p.strip():
+        out.append(p)
+    else:
+        out.append(EN.sub(r'<span lang="en">\1</span>', p).replace("Ξ", XI))
+s = "".join(out)
 
 # 10) Görseller: WebP'ye çevrilmiş (webp/NN.webp, Chrome değil sharp ile üretildi) -> ayrı dosya + tembel yükleme
 v1 = re.findall(r'data:image/[a-z+]+;base64,([A-Za-z0-9+/=]+)', SRC.read_text(encoding="utf8"))

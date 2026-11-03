@@ -49,3 +49,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--g2);outline-offset:
 @media(max-width:1360px){nav .nm{gap:18px}nav .nm a{letter-spacing:1.8px}}
 @media(max-width:1180px){nav .nm{gap:12px}nav .nm a{letter-spacing:1px;font-size:10px}nav .nc{padding:10px 14px;letter-spacing:1.5px}}
 @media(max-width:1020px){nav .nm{gap:9px}nav .nm a{letter-spacing:.5px}}
+
+/* Yeni tıklanabilir alanlar */
+.cl li,.tadk,.tk{position:relative}
+.li-link,.card-link{position:absolute;inset:0;z-index:4}
+.li-link:focus-visible,.card-link:focus-visible{outline:2px solid var(--g2);outline-offset:-3px}
+.tadk,.tk{cursor:pointer}
+a.badge{display:inline-block;text-decoration:none;cursor:pointer}
+a.badge:hover{background:rgba(0,191,202,.14);border-color:var(--a2)}
+/* Blog görselleri aynı yükseklikte */
+.blk .iw{height:210px!important}
+/* Ξ: üç düz çizgi, küçük/büyük harf bağlamında dengeli */
+.prex-e{margin:0 .03em}

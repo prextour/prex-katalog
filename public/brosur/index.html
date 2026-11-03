@@ -505,6 +505,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--g2);outline-offset:
 @media(max-width:1360px){nav .nm{gap:18px}nav .nm a{letter-spacing:1.8px}}
 @media(max-width:1180px){nav .nm{gap:12px}nav .nm a{letter-spacing:1px;font-size:10px}nav .nc{padding:10px 14px;letter-spacing:1.5px}}
 @media(max-width:1020px){nav .nm{gap:9px}nav .nm a{letter-spacing:.5px}}
+
+/* Yeni tıklanabilir alanlar */
+.cl li,.tadk,.tk{position:relative}
+.li-link,.card-link{position:absolute;inset:0;z-index:4}
+.li-link:focus-visible,.card-link:focus-visible{outline:2px solid var(--g2);outline-offset:-3px}
+.tadk,.tk{cursor:pointer}
+a.badge{display:inline-block;text-decoration:none;cursor:pointer}
+a.badge:hover{background:rgba(0,191,202,.14);border-color:var(--a2)}
+/* Blog görselleri aynı yükseklikte */
+.blk .iw{height:210px!important}
+/* Ξ: üç düz çizgi, küçük/büyük harf bağlamında dengeli */
+.prex-e{margin:0 .03em}
 </style>
 <link rel="preload" as="image" href="img/01.webp">
 </head>
@@ -533,14 +545,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--g2);outline-offset:
 <div class="hov"></div><div class="hgr"></div>
 <div class="orb o1"></div><div class="orb o2"></div>
 <div class="hc">
-<p class="hey enfix" lang="en">PREMIUM EXPERIENCE AWAITS</p>
+<p class="hey enfix" lang="en"><span lang="en">PREMIUM</span> EXPERIENCE AWAITS</p>
 <img alt="PREXTOUR" class="hlo" src="img/25.webp"/>
 <div class="hdv"></div>
 <p class="htg">"Sıradan seyahatin ötesinde, eşsiz anlar sizi bekliyor."</p>
 <div class="hbd">
-<div class="badge enfix" lang="en">PREMIUM</div><div class="badge enfix" lang="en">EXCLUSIVE</div>
-<div class="badge">ECO Turlar</div><div class="badge enfix" lang="en">CRUISE</div>
-<div class="badge">Balayı</div><div class="badge enfix" lang="en"><span aria-label="PREX" class="prex-word">PR<span aria-hidden="true" class="prex-e"></span>X</span> ELITE</div>
+<a class="badge enfix" lang="en" href="https://www.prextour.com/populer-turlar" target="_blank" rel="noopener"><span lang="en">PREMIUM</span></a><a class="badge enfix" lang="en" href="https://www.prextour.com/populer-turlar/exclusive-yurt-disi-turlari" target="_blank" rel="noopener"><span lang="en">EXCLUSIVE</span></a>
+<div class="badge">ECO Turlar</div><a class="badge enfix" lang="en" href="https://www.prextour.com/yurt-disi-turlari/cruise-turlari" target="_blank" rel="noopener"><span lang="en">CRUISE</span></a>
+<a class="badge" href="https://www.prextour.com/yurt-disi-turlari/ozel-donem-turlari" target="_blank" rel="noopener">Balayı</a><a class="badge enfix" lang="en" href="#elite"><span aria-label="PREX" class="prex-word">PR<span aria-hidden="true" class="prex-e"></span>X</span> <span lang="en">ELITE</span></a>
 </div>
 <div class="hon">
 
@@ -556,10 +568,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--g2);outline-offset:
 <div class="sec">
 <div class="g2">
 <div class="rl">
-<div class="etk">PrΞx Travel Group</div>
-<h1 class="mn">Premium seyahatin<br/><em>yeni adresi</em></h1>
-<p class="p">PrΞx Tour, 22 yılı aşan turizm alanındaki tecrübesiyle Türkiye'nin en güvenilir premium seyahat markası olarak kurulmuştur. Exclusive deneyimler, kişiye özel güzergahlar ve lüks seyahat hizmetleri sunuyoruz.</p>
-<p class="p" style="margin-top:12px;">Avrupa'dan Uzak Doğu'ya, Cruise turlarından ECO gezilerine, Hac-Umre organizasyonlarından özel tadım turlarına kadar her seyahat ihtiyacınızda yanınızdayız.</p>
+<div class="etk">Pr<span class="prex-e" role="img" aria-label="E"></span>x Travel Group</div>
+<h1 class="mn"><span lang="en">Premium</span> seyahatin<br/><em>yeni adresi</em></h1>
+<p class="p">Pr<span class="prex-e" role="img" aria-label="E"></span>x Tour, 22 yılı aşan turizm alanındaki tecrübesiyle Türkiye'nin en güvenilir premium seyahat markası olarak kurulmuştur. <span lang="en">Exclusive</span> deneyimler, kişiye özel güzergahlar ve lüks seyahat hizmetleri sunuyoruz.</p>
+<p class="p" style="margin-top:12px;">Avrupa'dan Uzak Doğu'ya, <span lang="en">Cruise</span> turlarından ECO gezilerine, Hac-Umre organizasyonlarından özel tadım turlarına kadar her seyahat ihtiyacınızda yanınızdayız.</p>
 <div class="sg">
 <div class="sk rev d1"><div class="sn">22+</div><div class="sl">Yıl Sektör Deneyimi</div></div>
 <div class="sk rev d2"><div class="sn">100K+</div><div class="sl">Mutlu Müşteri</div></div>
@@ -583,10 +595,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--g2);outline-offset:
 <div class="rev" style="margin-top:56px;">
 <div class="etk"><span aria-label="PREX" class="prex-word">PR<span aria-hidden="true" class="prex-e"></span>X</span> Marka Ailesi</div>
 <div class="mg">
-<div class="mk rev d1"><div class="mkn"><span aria-label="PREX" class="prex-word">PR<span aria-hidden="true" class="prex-e"></span>X</span> Tour</div><div class="mkd">Premium &amp; Exclusive yurt içi/yurt dışı tur hizmetleri</div></div>
+<div class="mk rev d1"><div class="mkn"><span aria-label="PREX" class="prex-word">PR<span aria-hidden="true" class="prex-e"></span>X</span> Tour</div><div class="mkd"><span lang="en">Premium</span> &amp; <span lang="en">Exclusive</span> yurt içi/yurt dışı tur hizmetleri</div></div>
 <div class="mk rev d2"><div class="mkn"><span aria-label="PREX" class="prex-word">PR<span aria-hidden="true" class="prex-e"></span>X</span> MICE</div><div class="mkd">Kurumsal toplantı, kongre &amp; etkinlik organizasyonu</div></div>
 <div class="mk rev d3"><div class="mkn"><span aria-label="PREX" class="prex-word">PR<span aria-hidden="true" class="prex-e"></span>X</span> Fuar</div><div class="mkd">Yurt dışı fuar katılım &amp; organizasyon hizmetleri</div></div>
-<div class="mk rev d4"><div class="mkn"><span aria-label="PREX" class="prex-word">PR<span aria-hidden="true" class="prex-e"></span>X</span> Elite</div><div class="mkd">VIP &amp; seçkin seyahat deneyimleri</div></div>
+<div class="mk rev d4"><div class="mkn"><span aria-label="PREX" class="prex-word">PR<span aria-hidden="true" class="prex-e"></span>X</span> <span lang="en">Elite</span></div><div class="mkd">VIP &amp; seçkin seyahat deneyimleri</div></div>
 </div>
 </div>
 </div>
@@ -598,13 +610,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--g2);outline-offset:
 <div class="rev tc">
 <div class="etk c">Tur Hizmetlerimiz</div>
 <h2 class="mn tc">Her zevke, her bütçeye,<br/><em>her destinasyona</em></h2>
-<p class="p tc" style="margin:0 auto;max-width:580px;">PrΞx Tour, premium tatil anlayışını geniş bir yelpazede sunarak her seyahat profiline uygun çözümler üretir.</p>
+<p class="p tc" style="margin:0 auto;max-width:580px;">Pr<span class="prex-e" role="img" aria-label="E"></span>x Tour, premium tatil anlayışını geniş bir yelpazede sunarak her seyahat profiline uygun çözümler üretir.</p>
 </div>
 <div class="g4" style="margin-top:36px;">
-<div class="tk rev d1">
+<div class="tk rev d1"><a class="card-link" href="https://www.prextour.com/populer-turlar/exclusive-yurt-disi-turlari" target="_blank" rel="noopener" aria-label="Turları gör"></a>
 <div class="iw ih185"><img alt="Premium Exclusive Turlar" loading="lazy" decoding="async" src="img/17.webp"/></div>
 <div class="tb" style="border-color:var(--t);">
-<div class="tic">✈️</div><div class="tt">Premium &amp; Exclusive</div>
+<div class="tic">✈️</div><div class="tt"><span lang="en">Premium</span> &amp; <span lang="en">Exclusive</span></div>
 <p class="td">Özel seçilmiş rotalar, konforlu ulaşım ve lüks konaklama ile sıradan tatil anlayışının ötesinde deneyimler.</p>
 </div>
 </div>
@@ -616,7 +628,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--g2);outline-offset:
 <div class="eco-b">🌱 Sürdürülebilir Seyahat</div>
 </div>
 </div>
-<div class="tk rev d3">
+<div class="tk rev d3"><a class="card-link" href="https://www.prextour.com/yurt-disi-turlari/ozel-donem-turlari" target="_blank" rel="noopener" aria-label="Turları gör"></a>
 <div class="iw ih185"><img alt="Balayı Romantik Tur" loading="lazy" decoding="async" src="img/06.webp"/></div>
 <div class="tb" style="border-color:#b43c78;">
 <div class="tic">💑</div><div class="tt">Balayı &amp; Özel Dönem</div>
@@ -624,10 +636,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--g2);outline-offset:
 <div class="bal-b">💫 Kişiye Özel</div>
 </div>
 </div>
-<div class="tk rev d4">
+<div class="tk rev d4"><a class="card-link" href="#elite" aria-label="Turları gör"></a>
 <div class="iw ih185"><img alt="PrΞx Elite VIP Tur" loading="lazy" decoding="async" src="img/07.webp"/></div>
 <div class="tb" style="border-color:var(--g);">
-<div class="tic">👑</div><div class="tt">PrΞx Elite &amp; VIP</div>
+<div class="tic">👑</div><div class="tt">Pr<span class="prex-e" role="img" aria-label="E"></span>x <span lang="en">Elite</span> &amp; VIP</div>
 <p class="td">Tamamen size özel güzergahlar, VIP konaklama ve kişisel concierge hizmeti.</p>
 </div>
 </div>
@@ -646,18 +658,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--g2);outline-offset:
 <div class="kk rev d1">
 <div class="kb hot">🔥 Çok Satılan</div>
 <div class="ki">🌊</div>
-<div class="kt">Akdeniz Cruise Turu</div>
+<div class="kt">Akdeniz <span lang="en">Cruise</span> Turu</div>
 <p class="kd">7 gece 8 gün · İtalya · Yunanistan · Hırvatistan · Her şey dahil kabinler.</p>
-<div class="kf">Güncel fiyat için <small>WhatsApp'tan sorun</small></div>
-<a class="kc" href="https://wa.me/905383407739?text=Akdeniz%20Cruise%20Turu%20hakk%C4%B1nda%20g%C3%BCncel%20fiyat%20ve%20tarih%20bilgisi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp ile Sor →</a>
+<div class="kf">Güncel fiyat ve tarihler <small>cruise turlarında</small></div>
+<a class="kc" href="https://www.prextour.com/yurt-disi-turlari/cruise-turlari" target="_blank" rel="noopener"><span lang="en">Cruise</span> Turlarını Gör →</a>
 </div>
 <div class="kk rev d2">
 <div class="kb yeni">✨ Yeni Sezon</div>
 <div class="ki">🌸</div>
 <div class="kt">Japonya Sakura Turu</div>
-<p class="kd">Japonya'nın kiraz çiçeği sezonu · Tokyo · Kyoto · Osaka · Exclusive program.</p>
-<div class="kf">Güncel fiyat ve tarihler <small>katalogda</small></div>
-<a class="kc" href="https://katalog.prextour.com/#dest=Japonya%20%26%20Kore" target="_blank" rel="noopener">Katalogda Gör →</a>
+<p class="kd">Japonya'nın kiraz çiçeği sezonu · Tokyo · Kyoto · Osaka · <span lang="en">Exclusive</span> program.</p>
+<div class="kf">Güncel fiyat ve tarihler <small>Japonya turlarında</small></div>
+<a class="kc" href="https://www.prextour.com/vizesiz-turlar/japonya-kore-turlari" target="_blank" rel="noopener">Japonya Turlarını Gör →</a>
 </div>
 <div class="kk rev d3">
 <div class="kb">⏰ Erken Rezervasyon</div>
@@ -673,22 +685,22 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--g2);outline-offset:
 <!-- CRUISE -->
 <div class="cr-bg" id="cruise">
 <div class="wrap"><div class="rev tc" style="margin-bottom:44px;">
-<div class="etk l c">Cruise Turları</div>
+<div class="etk l c"><span lang="en">Cruise</span> Turları</div>
 <h2 class="mn tc" style="color:#fff;">Denizde lüks,<br/><em style="color:var(--a2);">ufukta özgürlük</em></h2>
 <p class="p pw tc" style="margin:0 auto;max-width:520px;">Dünyanın en prestijli cruise hatlarında Akdeniz'den Karayipler'e unutulmaz deneyimler.</p>
 </div></div>
 <div class="cr-f">
 <div class="iw ih500 rl"><img alt="Cruise Turları Akdeniz Gemi Seyahati" loading="lazy" decoding="async" src="img/08.webp"/></div>
 <div class="cr-b rr">
-<div class="etk l">Cruise Güzergahlarımız</div>
+<div class="etk l"><span lang="en">Cruise</span> Güzergahlarımız</div>
 <h2 class="sb w">Dünyanın en<br/><em>güzel rotaları</em></h2>
 <ul class="cl">
-<li><div class="cd"></div><div><div class="ca">Akdeniz Cruise Turları</div><div class="cb">İtalya, Yunanistan, İspanya, Hırvatistan limanları</div></div></li>
-<li><div class="cd"></div><div><div class="ca">Kuzey Avrupa &amp; Fiyortlar</div><div class="cb">Norveç, İsveç, Danimarka, İzlanda güzergahları</div></div></li>
-<li><div class="cd"></div><div><div class="ca">Karayipler &amp; Tropik Rotalar</div><div class="cb">Tropik cennette lüks deniz tatili</div></div></li>
-<li><div class="cd"></div><div><div class="ca">Asya &amp; Uzak Doğu Cruise</div><div class="cb">Japonya, Tayland, Singapur, Vietnam limanları</div></div></li>
-<li><div class="cd"></div><div><div class="ca">Türkiye Çıkışlı Gemi Turları</div><div class="cb">İstanbul, İzmir ve Bodrum'dan hareket seçenekleri</div></div></li>
-<li><div class="cd"></div><div><div class="ca">MSC, Costa &amp; Royal Caribbean</div><div class="cb">Dünyanın önde gelen cruise şirketleriyle anlaşmalıyız</div></div></li>
+<li><a class="li-link" href="https://www.prextour.com/yurt-disi-turlari/cruise-turlari" target="_blank" rel="noopener" aria-label="Cruise turları"></a><div class="cd"></div><div><div class="ca">Akdeniz <span lang="en">Cruise</span> Turları</div><div class="cb">İtalya, Yunanistan, İspanya, Hırvatistan limanları</div></div></li>
+<li><a class="li-link" href="https://www.prextour.com/yurt-disi-turlari/cruise-turlari" target="_blank" rel="noopener" aria-label="Cruise turları"></a><div class="cd"></div><div><div class="ca">Kuzey Avrupa &amp; Fiyortlar</div><div class="cb">Norveç, İsveç, Danimarka, İzlanda güzergahları</div></div></li>
+<li><a class="li-link" href="https://www.prextour.com/yurt-disi-turlari/cruise-turlari" target="_blank" rel="noopener" aria-label="Cruise turları"></a><div class="cd"></div><div><div class="ca">Karayipler &amp; Tropik Rotalar</div><div class="cb">Tropik cennette lüks deniz tatili</div></div></li>
+<li><a class="li-link" href="https://www.prextour.com/yurt-disi-turlari/cruise-turlari" target="_blank" rel="noopener" aria-label="Cruise turları"></a><div class="cd"></div><div><div class="ca">Asya &amp; Uzak Doğu <span lang="en">Cruise</span></div><div class="cb">Japonya, Tayland, Singapur, Vietnam limanları</div></div></li>
+<li><a class="li-link" href="https://www.prextour.com/yurt-disi-turlari/cruise-turlari" target="_blank" rel="noopener" aria-label="Cruise turları"></a><div class="cd"></div><div><div class="ca">Türkiye Çıkışlı Gemi Turları</div><div class="cb">İstanbul, İzmir ve Bodrum'dan hareket seçenekleri</div></div></li>
+<li><a class="li-link" href="https://www.prextour.com/yurt-disi-turlari/cruise-turlari" target="_blank" rel="noopener" aria-label="Cruise turları"></a><div class="cd"></div><div><div class="ca">MSC, Costa &amp; Royal <span lang="en">Caribbean</span></div><div class="cb">Dünyanın önde gelen cruise şirketleriyle anlaşmalıyız</div></div></li>
 </ul>
 </div>
 </div>
@@ -703,19 +715,19 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--g2);outline-offset:
 <p class="p tc" style="margin:0 auto;max-width:560px;">Gastronomi tutkunları için özel tasarlanan tadım turlarımızda yerel lezzetleri, şarap bölgelerini ve mutfak kültürlerini keşfedin.</p>
 </div>
 <div class="tadg">
-<div class="tadk rev d1">
+<div class="tadk rev d1"><a class="card-link" href="https://www.prextour.com/yurt-disi-turlari/italya-turlari" target="_blank" rel="noopener" aria-label="Turları gör"></a>
 <div class="iw ih200"><img alt="Fransa İtalya Şarap Gastronomi Turu" loading="lazy" decoding="async" src="img/09.webp"/></div>
 <div class="tadb"><div class="tadt">Fransa &amp; İtalya Şarap Rotası</div><p class="tadd">Bordeaux, Tuscany ve Piemonte'de şarap tadımları, Michelin restoranlar ve yerel üreticilerle buluşmalar.</p></div>
 </div>
-<div class="tadk rev d2">
+<div class="tadk rev d2"><a class="card-link" href="https://www.prextour.com/yurt-disi-turlari/uzak-dogu-turlari" target="_blank" rel="noopener" aria-label="Turları gör"></a>
 <div class="iw ih200"><img alt="Asya Mutfak Gastronomi Turu" loading="lazy" decoding="async" src="img/10.webp"/></div>
 <div class="tadb"><div class="tadt">Asya Mutfak Keşfi</div><p class="tadd">Japonya'nın sake kültüründen Tayland'ın sokak mutfağına, Vietnam'ın pho geleneğine.</p></div>
 </div>
-<div class="tadk rev d3">
+<div class="tadk rev d3"><a class="card-link" href="https://www.prextour.com/yurt-disi-turlari/dubai-turlari" target="_blank" rel="noopener" aria-label="Turları gör"></a>
 <div class="iw ih200"><img alt="Orta Doğu Baharat Gastronomi Turu" loading="lazy" decoding="async" src="img/11.webp"/></div>
 <div class="tadb"><div class="tadt">Ortadoğu Baharat Rotası</div><p class="tadd">Fas'ın tagine geleneği, Dubai'nin füzyon mutfağı ve Lübnan'ın efsanevi mezze kültürü.</p></div>
 </div>
-<div class="tadk rev d4">
+<div class="tadk rev d4"><a class="card-link" href="https://www.prextour.com/yurt-disi-turlari/benelux-paris-turlari" target="_blank" rel="noopener" aria-label="Turları gör"></a>
 <div class="iw ih200"><img alt="Hollanda Peynir Tadımı" loading="lazy" decoding="async" src="img/12.webp"/></div>
 <div class="tadb"><div class="tadt">Hollanda Peynir Tadımı</div><p class="tadd">Amsterdam ve çevresindeki peynir çiftliklerinde Gouda ve Edam çeşitlerini tadın, üretim süreçlerini yerinde deneyimleyin.</p></div>
 </div></div>
@@ -737,7 +749,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--g2);outline-offset:
 <div class="tak-dest">🇬🇷 Yunanistan</div>
 <div class="tak-tur">Santorini &amp; Atina Turu</div>
 <div class="tak-det">8 gece · İstanbul çıkışlı · 5★ otel</div>
-<a class="tak-cta" href="https://katalog.prextour.com/#dest=Yunanistan%20%26%20Adalar" target="_blank" rel="noopener">Güncel Turları Gör →</a>
+<a class="tak-cta" href="https://www.prextour.com/yurt-disi-turlari/yunanistan-turlari" target="_blank" rel="noopener">Güncel Turları Gör →</a>
 </div>
 </div>
 <div class="tak-k rev d2">
@@ -745,26 +757,26 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--g2);outline-offset:
 <div class="tak-body">
 <div class="tak-dest">🇮🇹 İtalya</div>
 <div class="tak-tur">Roma · Floransa · Venedik</div>
-<div class="tak-det">10 gece · Premium · Grup &amp; Bireysel</div>
-<a class="tak-cta" href="https://katalog.prextour.com/#dest=%C4%B0talya" target="_blank" rel="noopener">Güncel Turları Gör →</a>
+<div class="tak-det">10 gece · <span lang="en">Premium</span> · Grup &amp; Bireysel</div>
+<a class="tak-cta" href="https://www.prextour.com/yurt-disi-turlari/italya-turlari" target="_blank" rel="noopener">Güncel Turları Gör →</a>
 </div>
 </div>
 <div class="tak-k rev d3">
 <div class="tak-sezon"><div class="tak-ico">🌸</div><div class="tak-lbl">İlkbahar</div></div>
 <div class="tak-body">
 <div class="tak-dest">🇯🇵 Japonya</div>
-<div class="tak-tur">Tokyo · Kyoto · Osaka Exclusive</div>
-<div class="tak-det">12 gece · Exclusive · Sınırlı kontenjan</div>
-<a class="tak-cta" href="https://katalog.prextour.com/#dest=Japonya%20%26%20Kore" target="_blank" rel="noopener">Güncel Turları Gör →</a>
+<div class="tak-tur">Tokyo · Kyoto · Osaka <span lang="en">Exclusive</span></div>
+<div class="tak-det">12 gece · <span lang="en">Exclusive</span> · Sınırlı kontenjan</div>
+<a class="tak-cta" href="https://www.prextour.com/vizesiz-turlar/japonya-kore-turlari" target="_blank" rel="noopener">Güncel Turları Gör →</a>
 </div>
 </div>
 <div class="tak-k rev d4">
 <div class="tak-sezon"><div class="tak-ico">🚢</div><div class="tak-lbl">Her Sezon</div></div>
 <div class="tak-body">
-<div class="tak-dest">🌊 Cruise</div>
-<div class="tak-tur">Akdeniz Cruise Turları</div>
+<div class="tak-dest">🌊 <span lang="en">Cruise</span></div>
+<div class="tak-tur">Akdeniz <span lang="en">Cruise</span> Turları</div>
 <div class="tak-det">7 gece · Türkiye çıkışlı · Her şey dahil</div>
-<a class="tak-cta" href="https://wa.me/905383407739?text=Akdeniz%20Cruise%20Turlar%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Bilgi Al →</a>
+<a class="tak-cta" href="https://www.prextour.com/yurt-disi-turlari/cruise-turlari" target="_blank" rel="noopener">Güncel Turları Gör →</a>
 </div>
 </div>
 </div>
@@ -790,15 +802,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--g2);outline-offset:
 <div class="btag">✈ Vizesiz · Kolay Ulaşım · Her Dönem</div>
 </div>
 </div>
-<div class="bk rev d1"><a class="bk-link" href="https://katalog.prextour.com/#dest=%C3%87ok%20%C3%9Clkeli%20Avrupa" target="_blank" rel="noopener" aria-label="Avrupa Turları"></a>
+<div class="bk rev d1"><a class="bk-link" href="https://www.prextour.com/yurt-disi-turlari/avrupa-turlari" target="_blank" rel="noopener" aria-label="Avrupa Turları"></a>
 <img alt="Avrupa Turları Premium" loading="lazy" decoding="async" src="img/14.webp" style="height:270px;width:100%;object-fit:cover;object-position:center;display:block;"/>
 <div class="bov">
 <div class="bf">🇪🇺</div><div class="bt">Avrupa Turları</div>
 <p class="bd">Paris'ten Roma'ya, Barcelona'dan Amsterdam'a — 20+ şehirde premium turlar.</p>
-<div class="btag">✈ 20+ Şehir · Premium Konaklamalar</div>
+<div class="btag">✈ 20+ Şehir · <span lang="en">Premium</span> Konaklamalar</div>
 </div>
 </div>
-<div class="bk rev d2"><a class="bk-link" href="https://katalog.prextour.com/#dest=Japonya%20%26%20Kore" target="_blank" rel="noopener" aria-label="Uzak Doğu Turları"></a>
+<div class="bk rev d2"><a class="bk-link" href="https://www.prextour.com/yurt-disi-turlari/uzak-dogu-turlari" target="_blank" rel="noopener" aria-label="Uzak Doğu Turları"></a>
 <img alt="Uzak Doğu Japonya Bali" loading="lazy" decoding="async" src="img/15.webp" style="height:270px;width:100%;object-fit:cover;object-position:center;display:block;"/>
 <div class="bov">
 <div class="bf">🌏</div><div class="bt">Uzak Doğu Turları</div>
@@ -806,7 +818,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--g2);outline-offset:
 <div class="btag">✈ Japonya · Bali · Tayland · Vietnam</div>
 </div>
 </div>
-<div class="bk rev d1"><a class="bk-link" href="https://katalog.prextour.com/#dest=Dubai%20%26%20K%C3%B6rfez" target="_blank" rel="noopener" aria-label="Orta Doğu Turları"></a>
+<div class="bk rev d1"><a class="bk-link" href="https://katalog.prextour.com/#dest=Afrika%20%26%20Orta%20Do%C4%9Fu" target="_blank" rel="noopener" aria-label="Orta Doğu Turları"></a>
 <img alt="Orta Doğu Dubai Mısır" loading="lazy" decoding="async" src="img/16.webp" style="height:270px;width:100%;object-fit:cover;object-position:center;display:block;"/>
 <div class="bov">
 <div class="bf">🌍</div><div class="bt">Orta Doğu Turları</div>
@@ -833,7 +845,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--g2);outline-offset:
 <div class="hac-c rl">
 <div class="etk g">Hac &amp; Umre Organizasyonu</div>
 <h2 class="sb" style="color:#fff;">Hayatın en anlamlı<br/><em style="color:var(--g);">yolculuğu</em></h2>
-<p class="p pw" style="margin-bottom:20px;">Kutsal topraklara yapacağınız bu manevi yolculukta PrΞx Tour güvencesiyle huzur içinde ibadetinize odaklanın.</p>
+<p class="p pw" style="margin-bottom:20px;">Kutsal topraklara yapacağınız bu manevi yolculukta Pr<span class="prex-e" role="img" aria-label="E"></span>x Tour güvencesiyle huzur içinde ibadetinize odaklanın.</p>
 <ul class="hl">
 <li><div class="hdot"></div><div><div class="hla">Eksiksiz Seyahat Organizasyonu</div><div class="hld">Uçak biletinden vize işlemlerine tüm detaylar</div></div></li>
 <li><div class="hdot"></div><div><div class="hla">Mekke &amp; Medine Konforlu Konaklama</div><div class="hld">Kutsal mekanlara yakın, kaliteli otel seçenekleri</div></div></li>
@@ -853,16 +865,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--g2);outline-offset:
 <div class="el-bg" id="elite">
 <div class="el-f">
 <div class="el-c rl">
-<img alt="PREX Elite Logo" loading="lazy" decoding="async" src="img/19.webp" style="max-width:min(560px,92%);height:auto;display:block;margin:0 0 22px;;background:transparent"/>
-<div class="etk g">PrΞx Elite</div>
+<img alt="PREX Elite Logo" loading="lazy" decoding="async" src="img/19.webp" style="max-width:min(300px,70%);height:auto;display:block;margin:0 0 22px;;background:transparent"/>
+<div class="etk g">Pr<span class="prex-e" role="img" aria-label="E"></span>x <span lang="en">Elite</span></div>
 <h2 class="sb" style="color:#fff;">Sıradan değil,<br/><em style="color:var(--g);">eşsiz</em></h2>
-<p class="p pw">PrΞx Elite, zamanının değerini bilen ve seyahatte mükemmeliyeti arayan seçkin misafirler için tamamen kişiselleştirilmiş VIP deneyimler sunar.</p>
+<p class="p pw">Pr<span class="prex-e" role="img" aria-label="E"></span>x <span lang="en">Elite</span>, zamanının değerini bilen ve seyahatte mükemmeliyeti arayan seçkin misafirler için tamamen kişiselleştirilmiş VIP deneyimler sunar.</p>
 <ul class="ell">
 <li><div class="edot"></div><div><div class="ea">Özel Yat &amp; Tekne Kiralama</div><div class="ed">Mavi yolculuk ve özel gulet deneyimleri</div></div></li>
-<li><div class="edot"></div><div><div class="ea">Business &amp; First Class Uçuş</div><div class="ed">Birinci sınıf kabin ve lounge hizmetleri</div></div></li>
+<li><div class="edot"></div><div><div class="ea"><span lang="en">Business</span> &amp; First Class Uçuş</div><div class="ed">Birinci sınıf kabin ve lounge hizmetleri</div></div></li>
 <li><div class="edot"></div><div><div class="ea">Dünyanın En İyi Otelleri</div><div class="ed">Four Seasons, Aman, Bulgari gibi ikonik markalar</div></div></li>
 <li><div class="edot"></div><div><div class="ea">Özel Şoförlü Transfer</div><div class="ed">VIP araç filosu ile konforlu ulaşım</div></div></li>
-<li><div class="edot"></div><div><div class="ea">Kişisel Concierge 7/24</div><div class="ed">Ayrıcalıklı kişisel asistan ve danışmanlık</div></div></li>
+<li><div class="edot"></div><div><div class="ea">Kişisel <span lang="en">Concierge</span> 7/24</div><div class="ed">Ayrıcalıklı kişisel asistan ve danışmanlık</div></div></li>
 <li><div class="edot"></div><div><div class="ea">Gizli Mekanlar &amp; Özel Erişim</div><div class="ed">Halka kapalı lokasyonlar ve özel deneyimler</div></div></li>
 </ul>
 <div class="elq">"Konfor bir tercih değil, bir standart."</div>
@@ -875,14 +887,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--g2);outline-offset:
 <div style="background:var(--bg2);">
 <div class="sec">
 <div class="rev tc">
-<div class="etk c">Neden PrΞx Tour?</div>
+<div class="etk c">Neden Pr<span class="prex-e" role="img" aria-label="E"></span>x Tour?</div>
 <h2 class="mn tc">Güven, kalite ve<br/><em>kişisel dokunuş</em></h2>
 </div>
 <div class="dg">
-<div class="dk rev d1"><div class="dn">01</div><div class="da">22 Yılı Aşan Turizm Tecrübesi</div><p class="dp">22 yılı aşan turizm alanındaki tecrübemiz ve güvenilirliğimiz PrΞx'in temelini oluşturur.</p></div>
+<div class="dk rev d1"><div class="dn">01</div><div class="da">22 Yılı Aşan Turizm Tecrübesi</div><p class="dp">22 yılı aşan turizm alanındaki tecrübemiz ve güvenilirliğimiz Pr<span class="prex-e" role="img" aria-label="E"></span>x'in temelini oluşturur.</p></div>
 <div class="dk rev d2"><div class="dn">02</div><div class="da">100.000+ Mutlu Müşteri</div><p class="dp">On binlerce mutlu misafirin deneyimlediği kaliteli ve güvenilir hizmet anlayışı.</p></div>
 <div class="dk rev d3"><div class="dn">03</div><div class="da">50+ Destinasyon</div><p class="dp">Avrupa'dan Asya'ya, Orta Doğu'dan Amerika'ya dünyayı sizin için keşfediyoruz.</p></div>
-<div class="dk rev d1"><div class="dn">04</div><div class="da">Premium &amp; Kişiselleştirilmiş</div><p class="dp">Her müşterimize özel hazırlanan tur programları ve kişisel danışmanlık hizmeti.</p></div>
+<div class="dk rev d1"><div class="dn">04</div><div class="da"><span lang="en">Premium</span> &amp; Kişiselleştirilmiş</div><p class="dp">Her müşterimize özel hazırlanan tur programları ve kişisel danışmanlık hizmeti.</p></div>
 <div class="dk rev d2"><div class="dn">05</div><div class="da">7/24 Destek Hattı</div><p class="dp">Seyahatinizin her anında ulaşabileceğiniz deneyimli destek ekibimiz yanınızda.</p></div>
 <div class="dk rev d3"><div class="dn">06</div><div class="da">ECO &amp; Sürdürülebilir Seyahat</div><p class="dp">Çevreye duyarlı tur seçenekleri ve sorumlu seyahat anlayışıyla doğayı koruyoruz.</p></div>
 </div>
@@ -900,7 +912,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--g2);outline-offset:
 <div class="yk rev d1">
 <div class="yst">★★★★★</div>
 <p class="ym">Japonya turumuz beklentimizin çok üzerindeydi. Rehberlik, oteller ve program akışı baştan sona çok düzenliydi; kendimizi gerçekten güvende hissettik.</p>
-<div class="yk-k"><div class="yav">M</div><div><div class="yad">Mehmet A.</div><div class="ytu">Japonya Exclusive Turu</div><div class="yv">✓ Doğrulanmış Müşteri</div></div></div>
+<div class="yk-k"><div class="yav">M</div><div><div class="yad">Mehmet A.</div><div class="ytu">Japonya <span lang="en">Exclusive</span> Turu</div><div class="yv">✓ Doğrulanmış Müşteri</div></div></div>
 </div>
 <div class="yk rev d2">
 <div class="yst">★★★★★</div>
@@ -976,17 +988,17 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--g2);outline-offset:
 <div class="rev">
 <div class="etk l c">Hemen Başlayalım</div>
 <div class="cta-h">Hayalinizdeki seyahati<br/><em>birlikte planlayalım</em></div>
-<p class="cta-sub">PrΞx Tour Ekibi Her An Yanınızda · 7/24 Destek</p>
+<p class="cta-sub">Pr<span class="prex-e" role="img" aria-label="E"></span>x Tour Ekibi Her An Yanınızda · 7/24 Destek</p>
 </div>
 <div class="ilg rev d1">
 <div class="ilk"><div class="ill">WhatsApp &amp; Tel</div><div class="ilv">+90 538 340 77 39</div></div>
 <div class="ilk"><div class="ill">Santral</div><div class="ilv">+90 850 888 77 39</div></div>
-<div class="ilk"><div class="ill">E-posta</div><div class="ilv"><a href="mailto:info@prex.com.tr">info@prex.com.tr</a></div></div>
+<div class="ilk"><div class="ill">E-posta</div><div class="ilv"><a href="mailto:info@prextour.com">info@prextour.com</a></div></div>
 <div class="ilk"><div class="ill">Web</div><div class="ilv">prextour.com</div></div>
 </div>
 <div class="brow rev d2">
 <a class="btn-wa" href="https://wa.me/905383407739?text=Merhaba%2C%20Prex%20Tour%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." rel="noopener" target="_blank"><svg style="width:15px;height:15px;fill:white;flex-shrink:0;" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg> WhatsApp Rezervasyon</a>
-<a class="btn-t" href="mailto:info@prex.com.tr">E-posta Gönderin</a>
+<a class="btn-t" href="mailto:info@prextour.com">E-posta Gönderin</a>
 <a class="btn-k" href="https://katalog.prextour.com/" target="_blank" rel="noopener">Online Tur Kataloğu</a>
 <a class="btn-s" href="https://prextour.com" target="_blank" rel="noopener">prextour.com</a>
 </div>
@@ -998,7 +1010,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--g2);outline-offset:
 </div>
 <div class="cta-m rev d4">
 <span class="cm"><span aria-label="PREX" class="prex-word">PR<span aria-hidden="true" class="prex-e"></span>X</span> Tour</span><span class="cm"><span aria-label="PREX" class="prex-word">PR<span aria-hidden="true" class="prex-e"></span>X</span> MICE</span>
-<span class="cm"><span aria-label="PREX" class="prex-word">PR<span aria-hidden="true" class="prex-e"></span>X</span> Fuar</span><span class="cm"><span aria-label="PREX" class="prex-word">PR<span aria-hidden="true" class="prex-e"></span>X</span> Elite</span>
+<span class="cm"><span aria-label="PREX" class="prex-word">PR<span aria-hidden="true" class="prex-e"></span>X</span> Fuar</span><span class="cm"><span aria-label="PREX" class="prex-word">PR<span aria-hidden="true" class="prex-e"></span>X</span> <span lang="en">Elite</span></span>
 </div>
 </div>
 </div>
@@ -1007,7 +1019,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--g2);outline-offset:
 <img alt="PREXTOUR" src="img/25.webp"/>
 <span class="ft">TÜRSAB No: 16416 · 100.000+ Mutlu Müşteri</span>
 </div>
-<div class="fr">© <span id="yr">2026</span> Prex Travel Group · <a href="mailto:info@prex.com.tr">info@prex.com.tr</a> · prextour.com</div>
+<div class="fr">© <span id="yr">2026</span> Prex Travel Group · <a href="mailto:info@prextour.com">info@prextour.com</a> · prextour.com</div>
 </footer>
 <script>
 const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');obs.unobserve(x.target);}}),{threshold:0.1,rootMargin:'0px 0px -30px 0px'});
