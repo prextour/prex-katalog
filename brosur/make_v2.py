@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """V1 broşürden V3 üretir (base64 görseller korunur). Çalıştır: python3 make_v2.py"""
 import re, urllib.parse
+import hashlib, base64, shutil
 from pathlib import Path
 
 SRC = Path(__file__).parent / "PREXTOUR-BROSCHURE-V1-orijinal.html"
@@ -110,7 +111,30 @@ head_add = f'''<script>document.documentElement.classList.add('js')</script>
 '''
 s = s.replace("</head>", head_add + "<style id=\"v2\">" + Path(__file__).with_name("v2.css").read_text(encoding="utf8") + "</style>\n</head>", 1)
 
-OUT.write_text(s, encoding="utf8")
+# 10) Görseller: WebP'ye çevrilmiş (webp/NN.webp, Chrome değil sharp ile üretildi) -> ayrı dosya + tembel yükleme
+v1 = re.findall(r'data:image/[a-z+]+;base64,([A-Za-z0-9+/=]+)', SRC.read_text(encoding="utf8"))
+h2i = {hashlib.md5(b.encode()).hexdigest(): i for i, b in enumerate(v1)}   # aynı logo 3 kez gömülüydü -> tek dosya
+WEBP = Path(__file__).parent / "webp"
+used = set()
+def to_file(m):
+    i = h2i[hashlib.md5(m.group(1).encode()).hexdigest()]; used.add(i); return f"img/{i:02d}.webp"
+pub = re.sub(r'data:image/[a-z+]+;base64,([A-Za-z0-9+/=]+)', to_file, s)
+EAGER = {1, max(i for i in h2i.values() if (WEBP / f"{i:02d}.webp").stat().st_size < 10000)}  # hero görseli + logo hemen yüklensin
+def lazy(m):
+    i = int(m.group(2))
+    return m.group(0) if i in EAGER else f'<img {m.group(1)}loading="lazy" decoding="async" src="img/{m.group(2)}.webp"'
+pub = re.sub(r'<img ([^>]*?)src="img/(\d+)\.webp"', lazy, pub)
+pub = pub.replace("</head>", '<link rel="preload" as="image" href="img/01.webp">\n</head>', 1)
+IMG = PUBLIC.parent / "img"
+if IMG.exists(): shutil.rmtree(IMG)
+IMG.mkdir(parents=True)
+for i in sorted(used): shutil.copy(WEBP / f"{i:02d}.webp", IMG / f"{i:02d}.webp")
 PUBLIC.parent.mkdir(parents=True, exist_ok=True)
-PUBLIC.write_text(s, encoding="utf8")
-print("yazıldı:", OUT.name, round(OUT.stat().st_size / 1024), "KB ->", PUBLIC)
+PUBLIC.write_text(pub, encoding="utf8")
+# tek dosyalık çevrimdışı sürüm (WhatsApp/e-posta ile göndermek için): görseller WebP base64
+def inline(m):
+    i = h2i[hashlib.md5(m.group(1).encode()).hexdigest()]
+    return "data:image/webp;base64," + base64.b64encode((WEBP / f"{i:02d}.webp").read_bytes()).decode()
+OUT.write_text(re.sub(r'data:image/[a-z+]+;base64,([A-Za-z0-9+/=]+)', inline, s), encoding="utf8")
+print("ayrı görsel:", len(used), "dosya,", sum((IMG / f"{i:02d}.webp").stat().st_size for i in used) // 1024, "KB | index.html:", PUBLIC.stat().st_size // 1024, "KB")
+print("tek dosya sürüm:", OUT.name, round(OUT.stat().st_size / 1024), "KB")
