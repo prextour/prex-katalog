@@ -15,3 +15,6 @@ python3 sync.py && python3 build.py
 
 ## Yayın
 Kendi alan adından (aynı origin) servis edin; sitenin CSP'si başka alan adına fetch'i engeller.
+
+## Yayın
+Cloudflare Pages: derleme komutu `mkdir -p public/data && cp index.html style.css app.js _headers public/ && cp data/tours.json data/agents.json public/data/`, çıktı klasörü `public`. Veri GitHub Actions ile her gün güncellenir; her commit Pages’i yeniden yayınlar.
