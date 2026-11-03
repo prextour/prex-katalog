@@ -39,7 +39,10 @@ function loadAnalytics() {
 }
 function track(name, params = {}) {
   if (!gaReady) return;
-  if (CFG.analytics.startsWith('GTM-')) window.dataLayer.push({ event: name, ...params }); else window.gtag('event', name, params);
+  if (CFG.analytics.startsWith('GTM-')) {
+    if (params.ecommerce) window.dataLayer.push({ ecommerce: null });   // önceki ecommerce nesnesini temizle (GA4 önerisi)
+    window.dataLayer.push({ event: name, ...params });
+  } else window.gtag('event', name.replace(/^katalog_/, ''), params.ecommerce ? { ...params.ecommerce } : params);
 }
 function consentInit() {
   if (!CFG.analytics) return;
@@ -245,7 +248,7 @@ function openTour(id, push = true) {
     <div class="mini"><button data-fav="${esc(t.id)}"><svg><use href="#i-heart"/></svg><span>${fav.has(t.id) ? 'Seçimde' : 'Seçime ekle'}</span></button><button data-share="${esc(t.id)}"><svg><use href="#i-share"/></svg>Paylaş</button></div>
   </aside></div>`;
   if (!dlg.open) dlg.showModal();
-  track('view_item', { item_id: t.id, item_name: t.title, item_category: t.dest, price: t.price, currency: 'EUR' });
+  track('katalog_view_item', { ecommerce: { currency: 'EUR', value: t.price, items: [{ item_id: t.id, item_name: t.title, item_category: t.dest, price: t.price, quantity: 1 }] } });
   if (push) history.replaceState(null, '', '#tur=' + id);
 }
 function openFromHash() { const m = location.hash.match(/tur=([^&]+)/); if (m) openTour(decodeURIComponent(m[1]), false); }
@@ -346,7 +349,7 @@ const priceOut = () => { const r = $('#fPrice'); $('#priceOut').textContent = +r
 function bindUI() {
   let qt; $('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { S.q = e.target.value; S.day = ''; render(); }, 160); });
   $('#sort').addEventListener('change', e => { S.sort = e.target.value; render(); });
-  $('#q').addEventListener('change', e => { if (e.target.value) track('search', { search_term: e.target.value }); });
+  $('#q').addEventListener('change', e => { if (e.target.value) track('katalog_search', { search_term: e.target.value }); });
   $('#btnReset').onclick = reset;
   $('#btnFilters').onclick = () => { priceOut(); $('#dlgFilters').showModal(); };
   $('#fClear').onclick = () => { S.from = ''; S.nights = ''; S.air = ''; S.maxPrice = 0; S.tags.clear(); $('#fPrice').value = $('#fPrice').max; priceOut(); render(); };
