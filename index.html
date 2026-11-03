@@ -3,8 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tur Kataloğu · PREXTOUR</title>
-<meta name="description" content="PREXTOUR güncel tur kataloğu: kalkış tarihleri, fiyatlar ve programlar tek sayfada.">
+<title>Tur Kataloğu · Güncel Yurt Dışı Turları ve Fiyatlar | PREXTOUR</title>
+<meta name="description" content="PREXTOUR online tur kataloğu: Avrupa, Uzak Doğu, Amerika ve daha fazlası. Güncel kalkış tarihleri, fiyatlar ve programlar tek sayfada; filtreleyin, karşılaştırın, WhatsApp ile teklif alın.">
+<link rel="canonical" href="https://katalog.prextour.com/">
+<meta name="theme-color" content="#0b1626">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="PREXTOUR">
+<meta property="og:title" content="PREXTOUR Tur Kataloğu · Güncel kalkışlar ve fiyatlar">
+<meta property="og:description" content="Yurt dışı turlarımızın tüm kalkış tarihleri ve fiyatları tek sayfada. Filtreleyin, karşılaştırın, teklif alın.">
+<meta property="og:url" content="https://katalog.prextour.com/">
+<meta property="og:image" content="https://katalog.prextour.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PREXTOUR Tur Kataloğu · Güncel kalkışlar ve fiyatlar">
+<meta name="twitter:description" content="Yurt dışı turlarımızın tüm kalkış tarihleri ve fiyatları tek sayfada.">
+<meta name="twitter:image" content="https://katalog.prextour.com/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -76,6 +92,10 @@
 
 <a class="wa-fab" id="waFab" target="_blank" rel="noopener" aria-label="WhatsApp ile yazın"><svg><use href="#i-wa"/></svg></a>
 <div class="toast" id="toast" role="status"></div>
+<div class="consent" id="consent" hidden role="dialog" aria-label="Çerez tercihi">
+  <p>Siteyi geliştirmek için anonim kullanım istatistiği (çerez) topluyoruz. İzin verir misiniz?</p>
+  <div><button class="pill ghost" id="consNo">Hayır</button><button class="pill gold" id="consYes">İzin ver</button></div>
+</div>
 
 <!-- Filtreler -->
 <dialog id="dlgFilters" class="sheet">

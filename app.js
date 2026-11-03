@@ -5,6 +5,7 @@ const CFG = {
   wa: '905383407739',
   agents: 'data/agents.json',          // {"KOD": "Acente Adı"} — şimdilik boş/örnek; ileride API'ye bağlanır
   pageSize: 24,
+  analytics: '',                      // GA4 ölçüm kimliği (G-XXXXXXXXXX) veya GTM kapsayıcısı (GTM-XXXXXXX); boşsa hiçbir şey yüklenmez
 };
 const $ = (s, r = document) => r.querySelector(s);
 const el = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstElementChild; };
@@ -21,6 +22,34 @@ const fdate = (s, long) => { const { y, m, d } = pd(s); return `${d} ${long ? MO
 const fmoney = (n) => n.toLocaleString('tr-TR');
 const tourUrl = (t, date) => `${CFG.site}/${t.id}${date ? '?tarih=' + date : ''}`;
 const waLink = (txt) => `https://wa.me/${CFG.wa}?text=${encodeURIComponent(txt)}`;
+
+/* ---------- analitik (yalnız izinle) ---------- */
+let gaReady = false;
+function loadAnalytics() {
+  const id = CFG.analytics; if (!id || gaReady) return; gaReady = true;
+  window.dataLayer = window.dataLayer || [];
+  const s = document.createElement('script'); s.async = true;
+  if (id.startsWith('GTM-')) {
+    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' }); s.src = 'https://www.googletagmanager.com/gtm.js?id=' + id;
+  } else {
+    window.gtag = function () { window.dataLayer.push(arguments); }; gtag('js', new Date()); gtag('config', id, { anonymize_ip: true });
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+  }
+  document.head.appendChild(s);
+}
+function track(name, params = {}) {
+  if (!gaReady) return;
+  if (CFG.analytics.startsWith('GTM-')) window.dataLayer.push({ event: name, ...params }); else window.gtag('event', name, params);
+}
+function consentInit() {
+  if (!CFG.analytics) return;
+  const v = store.get('consent', null), box = document.getElementById('consent');
+  if (v === 'yes') return loadAnalytics();
+  if (v === 'no') return;
+  box.hidden = false;
+  document.getElementById('consYes').onclick = () => { store.set('consent', 'yes'); box.hidden = true; loadAnalytics(); };
+  document.getElementById('consNo').onclick = () => { store.set('consent', 'no'); box.hidden = true; };
+}
 
 let ALL = [], BY = {};
 const S = { q: '', dest: '', month: '', from: '', maxPrice: 0, nights: '', tags: new Set(), air: '', sort: 'date', view: 'grid', day: '', cal: '', shown: CFG.pageSize };
@@ -42,7 +71,7 @@ function init(data) {
   const upd = new Date(data.generated);
   $('#updated').textContent = `Son güncelleme: ${upd.toLocaleString('tr-TR', { dateStyle: 'long', timeStyle: 'short' })}`;
   $('#waFab').href = waLink('Merhaba, tur kataloğunuzla ilgili bilgi almak istiyorum.');
-  heroInit(); buildStatic(); readHash(); bindUI(); render(); openFromHash();
+  heroInit(); buildStatic(); readHash(); bindUI(); render(); openFromHash(); consentInit();
 }
 
 function heroInit() {
@@ -216,6 +245,7 @@ function openTour(id, push = true) {
     <div class="mini"><button data-fav="${esc(t.id)}"><svg><use href="#i-heart"/></svg><span>${fav.has(t.id) ? 'Seçimde' : 'Seçime ekle'}</span></button><button data-share="${esc(t.id)}"><svg><use href="#i-share"/></svg>Paylaş</button></div>
   </aside></div>`;
   if (!dlg.open) dlg.showModal();
+  track('view_item', { item_id: t.id, item_name: t.title, item_category: t.dest, price: t.price, currency: 'EUR' });
   if (push) history.replaceState(null, '', '#tur=' + id);
 }
 function openFromHash() { const m = location.hash.match(/tur=([^&]+)/); if (m) openTour(decodeURIComponent(m[1]), false); }
@@ -316,6 +346,7 @@ const priceOut = () => { const r = $('#fPrice'); $('#priceOut').textContent = +r
 function bindUI() {
   let qt; $('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { S.q = e.target.value; S.day = ''; render(); }, 160); });
   $('#sort').addEventListener('change', e => { S.sort = e.target.value; render(); });
+  $('#q').addEventListener('change', e => { if (e.target.value) track('search', { search_term: e.target.value }); });
   $('#btnReset').onclick = reset;
   $('#btnFilters').onclick = () => { priceOut(); $('#dlgFilters').showModal(); };
   $('#fClear').onclick = () => { S.from = ''; S.nights = ''; S.air = ''; S.maxPrice = 0; S.tags.clear(); $('#fPrice').value = $('#fPrice').max; priceOut(); render(); };
@@ -329,6 +360,12 @@ function bindUI() {
   agentUI(); syncFav(); drawCmpBar(); priceOut();
 
   document.addEventListener('click', async (e) => {
+    const lk = e.target.closest('a[href]');
+    if (lk) {
+      const u = lk.href;
+      if (u.includes('wa.me')) track('generate_lead', { method: 'whatsapp' });
+      else if (u.startsWith(CFG.site)) { const id = u.slice(CFG.site.length + 1).split('?')[0]; track('select_item', { item_id: id, has_date: u.includes('tarih=') }); }
+    }
     const t = e.target.closest('[data-k],[data-open],[data-fav],[data-cmp],[data-day],[data-cal],[data-close],[data-share],[data-copyfav],[data-print],#agIn,#agOut');
     if (!t) return;
     const d = t.dataset;
