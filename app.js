@@ -54,6 +54,9 @@ function consentInit() {
   document.getElementById('consNo').onclick = () => { store.set('consent', 'no'); box.hidden = true; };
 }
 
+/* birleşik bölge filtreleri: #dest=Afrika & Orta Doğu gibi bağlantılar çalışır */
+const GROUPS = { 'Afrika & Orta Doğu': ['Güney Afrika & Afrika', 'Kuzey Afrika', 'Mısır', 'Fas', 'Dubai & Körfez', 'Ürdün & Orta Doğu'] };
+
 let ALL = [], BY = {};
 const S = { q: '', dest: '', month: '', from: '', maxPrice: 0, nights: '', tags: new Set(), air: '', sort: 'date', view: 'grid', day: '', cal: '', shown: CFG.pageSize };
 let fav = new Set(store.get('fav', []));
@@ -93,7 +96,7 @@ function nightsOk(t) {
 }
 function match(t, skip = {}) {
   if (S.q) { const w = norm(S.q).split(' '); if (!w.every(x => t._s.includes(x))) return false; }
-  if (!skip.dest && S.dest && t.dest !== S.dest) return false;
+  if (!skip.dest && S.dest && !(GROUPS[S.dest] ? GROUPS[S.dest].includes(t.dest) : t.dest === S.dest)) return false;
   if (!skip.month && S.month && !t.dates.some(d => d.s.startsWith(S.month))) return false;
   if (S.from && t.from !== S.from) return false;
   if (S.maxPrice && t.price > S.maxPrice) return false;
@@ -135,8 +138,9 @@ function drawChips() {
   const base = ALL.filter(t => match(t, { dest: 1 }));
   const dc = {}; base.forEach(t => dc[t.dest] = (dc[t.dest] || 0) + 1);
   const dests = Object.entries(dc).sort((a, b) => b[1] - a[1]);
-  if (S.dest && !dc[S.dest]) dests.push([S.dest, 0]);
-  $('#destChips').innerHTML = chipHTML('dest', '', 'Tüm destinasyonlar', base.length) + dests.map(([d, n]) => chipHTML('dest', d, d, n)).join('');
+  if (S.dest && !dc[S.dest] && !GROUPS[S.dest]) dests.push([S.dest, 0]);
+  const grpChips = Object.entries(GROUPS).map(([g, list]) => chipHTML('dest', g, g, base.filter(t => list.includes(t.dest)).length)).join('');
+  $('#destChips').innerHTML = chipHTML('dest', '', 'Tüm destinasyonlar', base.length) + grpChips + dests.map(([d, n]) => chipHTML('dest', d, d, n)).join('');
   const mb = ALL.filter(t => match(t, { month: 1 })), mc = {};
   mb.forEach(t => new Set(t.dates.map(d => d.s.slice(0, 7))).forEach(m => mc[m] = (mc[m] || 0) + 1));
   $('#monthChips').innerHTML = chipHTML('month', '', 'Her ay') + Object.keys(mc).sort().map(m => chipHTML('month', m, `${MON[+m.slice(5) - 1]} ${m.slice(2, 4)}`, mc[m])).join('');
