@@ -59,7 +59,7 @@ s = re.sub(r'<a class="tak-cta" href="[^"]*" target="_blank">Bilgi Al →</a>', 
 bk = [("Kıbrıs Turları", wa("Kıbrıs turları hakkında bilgi almak istiyorum.")),   # sitede Kıbrıs kategorisi yok
       ("Avrupa Turları", SITE + "yurt-disi-turlari/avrupa-turlari"),
       ("Uzak Doğu Turları", SITE + "yurt-disi-turlari/uzak-dogu-turlari"),
-      ("Orta Doğu Turları", SITE + "orta-dogu-turlari"),
+      ("Orta Doğu Turları", SITE + "yurt-disi-turlari/orta-dogu-turlari"),
       ("Tüm Destinasyonlar", cat())]
 it3 = iter(bk)
 def bk_sub(m):
