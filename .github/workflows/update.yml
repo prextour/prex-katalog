@@ -15,9 +15,14 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 sync.py && python3 build.py
+      - name: Google yorumlarını çek
+        env:
+          GOOGLE_PLACES_KEY: ${{ secrets.GOOGLE_PLACES_KEY }}
+          GOOGLE_PLACE_ID: ${{ secrets.GOOGLE_PLACE_ID }}
+        run: python3 reviews_sync.py || true
       - name: Değişiklik varsa commit et
         run: |
           git config user.name "katalog-bot"
           git config user.email "katalog-bot@users.noreply.github.com"
-          git add data/
+          git add data/ public/data/reviews.json
           git diff --cached --quiet || (git commit -m "Veri güncellemesi $(date -u +%F)" && git push)
