@@ -402,3 +402,6 @@ function bindUI() {
   document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'agCode') agentLogin(); });
 }
 })();
+
+/* topScroll: üst bar sabit, filtre barı altında yapışır */
+(function topScroll(){const t=document.querySelector(".top");if(!t)return;const u=()=>{t.classList.toggle("scrolled",window.scrollY>30);document.documentElement.style.setProperty("--topH",t.offsetHeight+"px")};addEventListener("scroll",u,{passive:true});addEventListener("resize",u);u();})();
