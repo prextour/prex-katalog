@@ -137,6 +137,14 @@ s = s.replace('<li><div class="cd"></div>', f'<li><a class="li-link" href="{CRUI
 tad = iter([SITE + "yurt-disi-turlari/italya-turlari", SITE + "yurt-disi-turlari/uzak-dogu-turlari", SITE + "yurt-disi-turlari/dubai-turlari", SITE + "yurt-disi-turlari/benelux-paris-turlari"])
 s = re.sub(r'<div class="tadk rev d\d">', lambda m: m.group(0) + f'<a class="card-link" href="{next(tad)}" target="_blank" rel="noopener" aria-label="Turları gör"></a>', s)
 
+# 7b) Referanslar: tek görsel yerine prexmice medya kütüphanesindeki logolar (ref/rNN.webp)
+REFD = Path(__file__).parent / "ref"
+REFS = sorted(REFD.glob("r*.webp"))
+ALTS = [l.split("|")[1] for l in (REFD / "list.txt").read_text(encoding="utf8").splitlines()]
+grid = '<div class="reflogos rev">' + "".join(f'<img loading="lazy" decoding="async" alt="{ALTS[i]}" src="ref/{f.name}">' for i, f in enumerate(REFS)) + "</div>"
+s, nref = re.subn(r'<img alt="[^"]*" class="ref-img rev" src="data:[^"]*"\s*/?>', grid, s)
+assert nref == 1, "referans görseli bulunamadı"
+
 # 7c) Elite logosu küçük
 s = s.replace("max-width:min(560px,92%)", "max-width:min(300px,70%)")
 
@@ -176,11 +184,17 @@ if IMG.exists(): shutil.rmtree(IMG)
 IMG.mkdir(parents=True)
 for i in sorted(used): shutil.copy(WEBP / f"{i:02d}.webp", IMG / f"{i:02d}.webp")
 PUBLIC.parent.mkdir(parents=True, exist_ok=True)
+RD = PUBLIC.parent / "ref"
+if RD.exists(): shutil.rmtree(RD)
+RD.mkdir()
+for f in REFS: shutil.copy(f, RD / f.name)
 PUBLIC.write_text(pub, encoding="utf8")
 # tek dosyalık çevrimdışı sürüm (WhatsApp/e-posta ile göndermek için): görseller WebP base64
 def inline(m):
     i = h2i[hashlib.md5(m.group(1).encode()).hexdigest()]
     return "data:image/webp;base64," + base64.b64encode((WEBP / f"{i:02d}.webp").read_bytes()).decode()
-OUT.write_text(re.sub(r'data:image/[a-z+]+;base64,([A-Za-z0-9+/=]+)', inline, s), encoding="utf8")
+single = re.sub(r'data:image/[a-z+]+;base64,([A-Za-z0-9+/=]+)', inline, s)
+single = re.sub(r'src="ref/(r\d+\.webp)"', lambda m: "src=\"data:image/webp;base64," + base64.b64encode((REFD / m.group(1)).read_bytes()).decode() + "\"", single)
+OUT.write_text(single, encoding="utf8")
 print("ayrı görsel:", len(used), "dosya,", sum((IMG / f"{i:02d}.webp").stat().st_size for i in used) // 1024, "KB | index.html:", PUBLIC.stat().st_size // 1024, "KB")
 print("tek dosya sürüm:", OUT.name, round(OUT.stat().st_size / 1024), "KB")
