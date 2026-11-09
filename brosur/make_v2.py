@@ -14,6 +14,7 @@ SITE = "https://www.prextour.com/"
 CRUISE = SITE + "yurt-disi-turlari/cruise-turlari"
 JAPAN = SITE + "vizesiz-turlar/japonya-kore-turlari"
 EXCL = SITE + "populer-turlar/exclusive-yurt-disi-turlari"
+UYGUN = SITE + "yurt-disi-turlari/uygun-fiyatli-turlar"   # ECO -> Uygun Fiyatlı Turlar
 OZEL = SITE + "yurt-disi-turlari/egzotik-turlar"   # Balayı -> Egzotik Turlar
 WA = "https://wa.me/905383407739"
 def wa(t): return WA + "?text=" + urllib.parse.quote(t)
@@ -117,14 +118,14 @@ s = s.replace("</head>", head_add + "<style id=\"v2\">" + Path(__file__).with_na
 def chip(m):
     cls, lang, txt = m.group(1), m.group(2) or "", m.group(3)
     t = re.sub(r"<[^>]+>", "", txt).strip().upper()
-    href = {"EXCLUSIVE": EXCL, "CRUISE": CRUISE, "BALAYI": OZEL, "PREMIUM": SITE + "populer-turlar"}.get(t)
+    href = {"EXCLUSIVE": EXCL, "CRUISE": CRUISE, "BALAYI": OZEL, "ECO TURLAR": UYGUN, "PREMIUM": SITE + "populer-turlar"}.get(t)
     if "ELITE" in t: href = "#elite"
     if not href: return m.group(0)
     ext = "" if href.startswith("#") else ' target="_blank" rel="noopener"'
     return f'<a class="{cls}"{lang} href="{href}"{ext}>{txt}</a>'
 s = re.sub(r'<div class="(badge(?: enfix)?)"( lang="en")?>(.*?)</div>', chip, s, flags=re.S)
 
-svc = iter([EXCL, None, OZEL, "#elite"])
+svc = iter([EXCL, UYGUN, OZEL, "#elite"])
 def svc_sub(m):
     href = next(svc)
     if not href: return m.group(0)
