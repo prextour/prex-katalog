@@ -45,13 +45,13 @@ function track(name, params = {}) {
   } else window.gtag('event', name.replace(/^katalog_/, ''), params.ecommerce ? { ...params.ecommerce } : params);
 }
 function consentInit() {
+  // 2026-11-25 (Ahmet): analitik onay beklemeden yüklenir; bant yalnız bilgilendirme (tek "Tamam").
   if (!CFG.analytics) return;
-  const v = store.get('consent', null), box = document.getElementById('consent');
-  if (v === 'yes') return loadAnalytics();
-  if (v === 'no') return;
+  loadAnalytics();
+  const box = document.getElementById('consent');
+  if (store.get('consent', null) === 'seen') return;
   box.hidden = false;
-  document.getElementById('consYes').onclick = () => { store.set('consent', 'yes'); box.hidden = true; loadAnalytics(); };
-  document.getElementById('consNo').onclick = () => { store.set('consent', 'no'); box.hidden = true; };
+  document.getElementById('consYes').onclick = () => { store.set('consent', 'seen'); box.hidden = true; };
 }
 
 /* birleşik bölge filtreleri: #dest=Afrika & Orta Doğu gibi bağlantılar çalışır */

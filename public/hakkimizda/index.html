@@ -298,8 +298,8 @@ var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isInter
 els.forEach(function(e){io.observe(e)});
 /* güvenlik ağı: gözlemci tetiklenmezse 4 sn sonra her şeyi göster */
 setTimeout(function(){els.forEach(function(e){e.classList.add('on')})},4000);})();
-/* Analitik: yalnız katalogda verilen izinle (aynı tercih) */
-try{if(JSON.parse(localStorage.getItem('prex.consent'))==='yes'){window.dataLayer=window.dataLayer||[];dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-PMPW69MR';document.head.appendChild(s)}}catch(e){}
+/* Analitik: onay beklemeden yüklenir (2026-11-25, Ahmet) */
+try{window.dataLayer=window.dataLayer||[];dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-PMPW69MR';document.head.appendChild(s)}catch(e){}
 </script>
 </body>
 </html>
