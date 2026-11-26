@@ -88,6 +88,16 @@ def nights(dur):
     return (int(m.group(2)), int(m.group(1))) if m else (0, 0)
 
 
+CATS = {}
+if (D / "cats.json").exists():
+    CATS = json.loads((D / "cats.json").read_text())
+cat_names = sorted(CATS)
+cat_idx = {c: i for i, c in enumerate(cat_names)}
+member = {}
+for c, slugs in CATS.items():
+    for sl in slugs:
+        member.setdefault(sl, []).append(cat_idx[c])
+
 out = []
 for t in raw["tours"]:
     ds = [d for d in t["dates"] if d["start"] >= today]
@@ -105,13 +115,13 @@ for t in raw["tours"]:
     if "vizesiz" in hay: tags.append("Vizesiz")
     dep = re.sub(r"\s*\(.*?\)", "", t["departure"]).replace(" Havalimanı", "").strip()
     out.append({
-        "id": t["slug"], "title": clean_title(t), "dest": pick_dest(t), "city": t["destination"],
+        "id": t["slug"], "title": clean_title(t), "name": t["title"], "c": sorted(member.get(t["slug"], [])), "dest": pick_dest(t), "city": t["destination"],
         "air": pick_air(t), "img": t["image"], "price": round(t["price"], 2), "cur": t.get("cur") or "EUR", "pe": pe(t), "nights": n, "days": g,
         "from": dep, "hotel": t["option"], "places": t["places"][:6], "desc": t["desc"], "tags": tags,
         "dates": sorted({d["start"]: {"s": d["start"], "e": d["end"]} for d in ds}.values(), key=lambda x: x["s"]), "code": t["code"],
     })
 out.sort(key=lambda x: x["dates"][0]["s"])
-(D / "tours.json").write_text(json.dumps({"generated": raw["generated"], "tours": out}, ensure_ascii=False, separators=(",", ":")))
+(D / "tours.json").write_text(json.dumps({"generated": raw["generated"], "cats": cat_names, "tours": out}, ensure_ascii=False, separators=(",", ":")))
 import collections
 c = collections.Counter(t["dest"] for t in out)
 print(len(out), "tur;", len(c), "destinasyon;", c.most_common(), sep="\n")

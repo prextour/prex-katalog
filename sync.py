@@ -100,6 +100,46 @@ def fetch_rates(tours=()):
                 rates[c] = round(float(tl.group(1).replace(".", "")) / float(m.group(1)), 4); break
     return rates
 
+CAT_RE = re.compile(r"^/(yurt-disi-turlari|vizesiz-turlar|temalara-gore-turlar|yurt-ici-turlar)/([^/]+)$")
+CATS_OUT = Path(__file__).parent / "data" / "cats.json"
+
+
+def fetch_cats(sm):
+    """Sitenin kategori sayfalarından {kategori_slug: [tur_slug, ...]} üyeliğini çıkarır (karşılaştırma aracının kategori düğmeleri için)."""
+    paths = sorted({m.group(0) for u in re.findall(r"<loc>([^<]+)</loc>", sm) for m in [CAT_RE.match(u.replace(BASE, ""))] if m})
+
+    def one(p):
+        seen = []
+        for page in range(1, 13):
+            h = get(BASE + p + (f"?page={page}" if page > 1 else ""))
+            if h is None:
+                return None
+            new = []
+            for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S):
+                try:
+                    j = json.loads(m)
+                except Exception:
+                    continue
+                items = j.get("itemListElement") or [x for g in (j.get("@graph") or []) for x in (g.get("itemListElement") or [])]
+                for e in items:
+                    u = e.get("url") or (e.get("item") or {}).get("url")
+                    if u:
+                        sl = u.rstrip("/").rsplit("/", 1)[-1]
+                        if sl not in seen and sl not in new:
+                            new.append(sl)
+            if not new:
+                break
+            seen += new
+        return seen
+
+    with ThreadPoolExecutor(4) as ex:
+        res = list(ex.map(one, paths))
+    out = {p.rsplit("/", 1)[-1]: r for p, r in zip(paths, res) if r}
+    bad = sum(1 for r in res if r is None)
+    print(f"kategori: {len(out)} okundu, {bad} hata", file=sys.stderr)
+    return out, bad
+
+
 
 def main():
     """Artımlı: sitemap'te lastmod'u değişmeyen turlar önbellekten gelir. Varsayılan: tüm tur sayfaları her gün yenilenir (fiyatlar güncel kalsın); --inc ile artımlı."""
@@ -155,6 +195,15 @@ def main():
         rates = json.loads(OUT.read_text()).get("rates", {})   # kur alınamazsa eski kurlar korunur
     OUT.write_text(json.dumps({"generated": time.strftime("%Y-%m-%dT%H:%M:%S"), "rates": rates, "tours": tours}, ensure_ascii=False))
     print(f"{len(tours)} tur yazıldı", file=sys.stderr)
+    try:
+        cats, bad = fetch_cats(sm)
+        prev = json.loads(CATS_OUT.read_text()) if CATS_OUT.exists() else {}
+        if cats and bad <= 0.1 * max(len(cats), 1) and len(cats) >= 0.8 * len(prev):
+            CATS_OUT.write_text(json.dumps(cats, ensure_ascii=False, separators=(",", ":")))
+        else:
+            print("kategori okuması eksik, önceki cats.json korunuyor", file=sys.stderr)
+    except Exception as ex:
+        print("kategori okuması başarısız:", ex, file=sys.stderr)
 
 
 if __name__ == "__main__":

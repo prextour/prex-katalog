@@ -1,14 +1,14 @@
 name: Katalog verisini güncelle
 on:
   schedule:
-    - cron: "0 1 * * *"      # her gün 04:00 (TR)
+    - cron: "0 */4 * * *"    # 4 saatte bir (TR 03:00, 07:00, 11:00, 15:00, 19:00, 23:00)
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
