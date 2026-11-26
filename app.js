@@ -19,7 +19,12 @@ const MON = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', '
 const MON_S = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
 const pd = (s) => { const [y, m, d] = s.split('-').map(Number); return { y, m, d }; };
 const fdate = (s, long) => { const { y, m, d } = pd(s); return `${d} ${long ? MON[m - 1] : MON_S[m - 1]}${long ? ' ' + y : ''}`; };
-const fmoney = (n) => n.toLocaleString('tr-TR');
+const fmoney = (n) => n.toLocaleString('tr-TR', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
+// Fiyat sitedeki liste kartıyla AYNI değerdir ve turun kendi para biriminde gösterilir (EUR/USD...); pv() yalnız sıralama/filtre için EUR karşılığıdır.
+const SYM = { EUR: '€', USD: '$', GBP: '£', TRY: '₺' };
+const sym = (t) => SYM[t.cur || 'EUR'] || (t.cur || '€');
+const pv = (t) => t.pe ?? t.price;
+const money = (t) => fmoney(t.price) + ' ' + sym(t);
 const tourUrl = (t, date) => `${CFG.site}/${t.id}${date ? '?tarih=' + date : ''}`;
 const waLink = (txt) => `https://wa.me/${CFG.wa}?text=${encodeURIComponent(txt)}`;
 
@@ -85,7 +90,7 @@ function heroInit() {
   for (const t of [...ALL].sort(() => Math.random() - .5)) { if (!seen.has(t.dest)) { seen.add(t.dest); pics.push(t.img); } if (pics.length === 8) break; }
   $('#heroBg').innerHTML = pics.map(u => `<i style="background-image:url('${esc(u)}')"></i>`).join('');
   const dep = ALL.reduce((a, t) => a + t.dates.length, 0);
-  $('#stats').innerHTML = [[ALL.length, 'Tur programı'], [dep, 'Kalkış tarihi'], [new Set(ALL.map(t => t.dest)).size, 'Destinasyon'], ['€' + fmoney(Math.min(...ALL.map(t => t.price))), 'başlangıç fiyatı']]
+  $('#stats').innerHTML = [[ALL.length, 'Tur programı'], [dep, 'Kalkış tarihi'], [new Set(ALL.map(t => t.dest)).size, 'Destinasyon'], [money(ALL.reduce((a, t) => pv(t) < pv(a) ? t : a)), 'başlangıç fiyatı']]
     .map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
 }
 
@@ -99,7 +104,7 @@ function match(t, skip = {}) {
   if (!skip.dest && S.dest && !(GROUPS[S.dest] ? GROUPS[S.dest].includes(t.dest) : t.dest === S.dest)) return false;
   if (!skip.month && S.month && !t.dates.some(d => d.s.startsWith(S.month))) return false;
   if (S.from && t.from !== S.from) return false;
-  if (S.maxPrice && t.price > S.maxPrice) return false;
+  if (S.maxPrice && pv(t) > S.maxPrice) return false;
   if (!nightsOk(t)) return false;
   if (S.air && t.air !== S.air) return false;
   for (const g of S.tags) if (!t.tags.includes(g)) return false;
@@ -107,10 +112,10 @@ function match(t, skip = {}) {
   return true;
 }
 const sorters = {
-  date: (a, b) => a.dates[0].s.localeCompare(b.dates[0].s) || a.price - b.price,
-  priceAsc: (a, b) => a.price - b.price,
-  priceDesc: (a, b) => b.price - a.price,
-  nights: (a, b) => a.nights - b.nights || a.price - b.price,
+  date: (a, b) => a.dates[0].s.localeCompare(b.dates[0].s) || pv(a) - pv(b),
+  priceAsc: (a, b) => pv(a) - pv(b),
+  priceDesc: (a, b) => pv(b) - pv(a),
+  nights: (a, b) => a.nights - b.nights || pv(a) - pv(b),
   dates: (a, b) => b.dates.length - a.dates.length,
 };
 function nextDates(t) {
@@ -122,7 +127,7 @@ function nextDates(t) {
 /* ---------- statik filtre öğeleri ---------- */
 const FROM_ORDER = ['İstanbul', 'İstanbul Sabiha Gökçen', 'İzmir', 'Ankara', 'Antalya', 'Adana'];
 function buildStatic() {
-  const maxP = Math.ceil(Math.max(...ALL.map(t => t.price)) / 250) * 250;
+  const maxP = Math.ceil(Math.max(...ALL.map(pv)) / 250) * 250;
   const r = $('#fPrice'); r.max = maxP; r.min = 500; r.step = 50; r.value = maxP; r.dataset.max = maxP;
   const froms = [...new Set(ALL.map(t => t.from))].sort((a, b) => FROM_ORDER.indexOf(a) - FROM_ORDER.indexOf(b));
   $('#fFrom').innerHTML = chipHTML('from', '', 'Tümü') + froms.map(f => chipHTML('from', f, f, ALL.filter(t => t.from === f).length)).join('');
@@ -195,7 +200,7 @@ function card(t, i) {
       </div>
       <div class="dates">${show.map(d => `<a class="dchip" target="_blank" rel="noopener" href="${tourUrl(t, d.s)}">${fdate(d.s)}</a>`).join('')}${rest > 0 ? `<button class="dchip more" data-open="${esc(t.id)}">+${rest} tarih</button>` : ''}</div>
       <div class="cfoot">
-        <div class="price"><small>kişi başı</small><b>${fmoney(t.price)}<i>€</i></b></div>
+        <div class="price"><small>kişi başı</small><b>${fmoney(t.price)}<i>${sym(t)}</i></b></div>
         <div class="cact">
           <button class="cmpbtn ${cmp.has(t.id) ? 'on' : ''}" data-cmp="${esc(t.id)}" aria-label="Karşılaştır" title="Karşılaştır"><svg><use href="#i-compare"/></svg></button>
           <button class="go" data-open="${esc(t.id)}">İncele <svg><use href="#i-arrow"/></svg></button>
@@ -244,7 +249,7 @@ function openTour(id, push = true) {
     ${t.places.length ? `<h3>Gezilecek yerler</h3><div class="places">${t.places.map(p => `<span>${esc(p)}</span>`).join('')}</div>` : ''}
     <p class="note">Gün gün program, dahil / hariç hizmetler ve rezervasyon için tur sayfasına geçin.</p>
   </div>
-  <aside class="buy"><div class="price"><small>kişi başı, başlangıç</small><b>${fmoney(t.price)}<i>€</i></b></div>
+  <aside class="buy"><div class="price"><small>kişi başı, başlangıç</small><b>${fmoney(t.price)}<i>${sym(t)}</i></b></div>
     <h3 style="margin-top:18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)">${t.dates.length} kalkış tarihi</h3>
     <div class="dlist">${dl}</div>
     <div class="btns"><a class="go" target="_blank" rel="noopener" href="${tourUrl(t)}">Program ve rezervasyon <svg><use href="#i-arrow"/></svg></a>
@@ -252,7 +257,7 @@ function openTour(id, push = true) {
     <div class="mini"><button data-fav="${esc(t.id)}"><svg><use href="#i-heart"/></svg><span>${fav.has(t.id) ? 'Seçimde' : 'Seçime ekle'}</span></button><button data-share="${esc(t.id)}"><svg><use href="#i-share"/></svg>Paylaş</button></div>
   </aside></div>`;
   if (!dlg.open) dlg.showModal();
-  track('katalog_view_item', { ecommerce: { currency: 'EUR', value: t.price, items: [{ item_id: t.id, item_name: t.title, item_category: t.dest, price: t.price, quantity: 1 }] } });
+  track('katalog_view_item', { ecommerce: { currency: t.cur || 'EUR', value: t.price, items: [{ item_id: t.id, item_name: t.title, item_category: t.dest, price: t.price, quantity: 1 }] } });
   if (push) history.replaceState(null, '', '#tur=' + id);
 }
 function openFromHash() { const m = location.hash.match(/tur=([^&]+)/); if (m) openTour(decodeURIComponent(m[1]), false); }
@@ -265,17 +270,17 @@ function agentBlock() {
 }
 function openFav() {
   const items = [...fav].map(id => BY[id]).filter(Boolean);
-  const total = items.reduce((a, t) => a + t.price, 0);
+  const total = items.reduce((a, t) => a + pv(t), 0);
   $('#favBody').innerHTML = `<button class="mx" data-close aria-label="Kapat">×</button><div class="pad"><h2>Seçimlerim</h2>
   <p>${items.length ? 'Beğendiğiniz turlar; tek mesajda paylaşın veya teklif olarak yazdırın.' : 'Henüz tur seçmediniz. Kartlardaki kalp simgesiyle turları buraya ekleyin.'}</p>
-  ${items.map(t => `<div class="favrow"><img src="${esc(t.img)}" alt=""><div><b>${esc(t.title)}</b><small>${esc(t.from)} · ${t.nights} gece · ${fmoney(t.price)} € den</small></div><button data-fav="${esc(t.id)}" aria-label="Kaldır">×</button></div>`).join('')}
-  ${items.length ? `<div class="total"><span>${items.length} tur</span><span>${fmoney(items.reduce((a, t) => Math.min(a, t.price), 1e9))} € den</span></div>${agentBlock()}
+  ${items.map(t => `<div class="favrow"><img src="${esc(t.img)}" alt=""><div><b>${esc(t.title)}</b><small>${esc(t.from)} · ${t.nights} gece · ${money(t)} den</small></div><button data-fav="${esc(t.id)}" aria-label="Kaldır">×</button></div>`).join('')}
+  ${items.length ? `<div class="total"><span>${items.length} tur</span><span>${items.length ? money(items.reduce((a, t) => pv(t) < pv(a) ? t : a)) : ''} den</span></div>${agentBlock()}
   <div class="btns" style="margin-top:14px"><a class="pill gold" target="_blank" rel="noopener" href="${waLink(favMsg(items))}"><svg><use href="#i-wa"/></svg>WhatsApp ile gönder</a>
   <button class="pill btn2" data-copyfav><svg><use href="#i-share"/></svg>Listeyi kopyala</button>
   <button class="pill btn2" data-print><svg><use href="#i-print"/></svg>Teklifi yazdır / PDF</button></div>` : ''}</div>`;
   $('#dlgFav').showModal();
 }
-const favMsg = (items) => `Merhaba, şu turlar hakkında teklif almak istiyorum:\n\n` + items.map(t => `• ${t.title} — ${fmoney(t.price)} €'dan\n  ${tourUrl(t)}`).join('\n') + (agent?.name ? `\n\n${agent.name}` : '');
+const favMsg = (items) => `Merhaba, şu turlar hakkında teklif almak istiyorum:\n\n` + items.map(t => `• ${t.title} — ${money(t)}'dan\n  ${tourUrl(t)}`).join('\n') + (agent?.name ? `\n\n${agent.name}` : '');
 function printOffer() {
   const items = [...fav].map(id => BY[id]).filter(Boolean);
   const nm = agent?.name || 'PREXTOUR';
@@ -292,11 +297,11 @@ function drawCmpBar() {
   $('#cmpGo').disabled = cmp.size < 2; $('#cmpGo').style.opacity = cmp.size < 2 ? .5 : 1;
 }
 function openCmp() {
-  const ts = [...cmp].map(id => BY[id]).filter(Boolean), minP = Math.min(...ts.map(t => t.price));
+  const ts = [...cmp].map(id => BY[id]).filter(Boolean), minP = Math.min(...ts.map(pv));
   const row = (l, f) => `<tr><th>${l}</th>${ts.map(t => `<td>${f(t)}</td>`).join('')}</tr>`;
   $('#cmpBody').innerHTML = `<button class="mx" data-close aria-label="Kapat">×</button><div class="pad"><h2>Karşılaştır</h2><p>Seçtiğiniz turları yan yana görün.</p><div class="cmp-scroll"><table class="cmp-table">
   ${row('', t => `<img src="${esc(t.img)}" alt="">`)}${row('Tur', t => `<b>${esc(t.title)}</b>`)}
-  ${row('Fiyat', t => `<span class="${t.price === minP ? 'best' : ''}">${fmoney(t.price)} €${t.price === minP ? ' · en uygun' : ''}</span>`)}
+  ${row('Fiyat', t => `<span class="${pv(t) === minP ? 'best' : ''}">${money(t)}${pv(t) === minP ? ' · en uygun' : ''}</span>`)}
   ${row('Süre', t => `${t.nights} gece / ${t.days} gün`)}${row('Kalkış', t => esc(t.from))}${row('Konaklama', t => esc(t.hotel || '—'))}
   ${row('Havayolu', t => esc(t.air || '—'))}${row('Gezilecekler', t => esc(t.places.slice(0, 4).join(', ')))}
   ${row('En yakın tarihler', t => t.dates.slice(0, 3).map(d => fdate(d.s)).join(', '))}
@@ -347,7 +352,7 @@ function reset() {
   Object.assign(S, { q: '', dest: '', month: '', from: '', maxPrice: 0, nights: '', air: '', day: '' }); S.tags.clear();
   $('#q').value = ''; $('#fPrice').value = $('#fPrice').max; priceOut(); render();
 }
-const priceOut = () => { const r = $('#fPrice'); $('#priceOut').textContent = +r.value >= +r.max ? 'Sınırsız' : fmoney(+r.value) + ' €'; };
+const priceOut = () => { const r = $('#fPrice'); $('#priceOut').textContent = +r.value >= +r.max ? 'Sınırsız' : '≈ ' + fmoney(+r.value) + ' €'; };
 
 /* ---------- olaylar ---------- */
 function bindUI() {

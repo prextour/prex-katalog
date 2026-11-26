@@ -6,6 +6,12 @@ from pathlib import Path
 
 D = Path(__file__).parent / "data"
 raw = json.loads((D / "raw.json").read_text())
+RATES = raw.get("rates") or {}
+def pe(t):
+    """Sıralama/filtre için EUR karşılığı (gösterilen fiyat değil). Kur yoksa fiyat olduğu gibi."""
+    c = (t.get("cur") or "EUR").upper()
+    if c == "EUR" or not RATES.get(c) or not RATES.get("EUR"): return round(t["price"], 2)
+    return round(t["price"] * RATES[c] / RATES["EUR"], 2)
 
 # (destinasyon, anahtar kelimeler) — ilk eşleşen kazanır; sıra önemli
 DEST = [
@@ -100,7 +106,7 @@ for t in raw["tours"]:
     dep = re.sub(r"\s*\(.*?\)", "", t["departure"]).replace(" Havalimanı", "").strip()
     out.append({
         "id": t["slug"], "title": clean_title(t), "dest": pick_dest(t), "city": t["destination"],
-        "air": pick_air(t), "img": t["image"], "price": int(t["price"]), "nights": n, "days": g,
+        "air": pick_air(t), "img": t["image"], "price": round(t["price"], 2), "cur": t.get("cur") or "EUR", "pe": pe(t), "nights": n, "days": g,
         "from": dep, "hotel": t["option"], "places": t["places"][:6], "desc": t["desc"], "tags": tags,
         "dates": sorted({d["start"]: {"s": d["start"], "e": d["end"]} for d in ds}.values(), key=lambda x: x["s"]), "code": t["code"],
     })

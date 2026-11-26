@@ -53,14 +53,24 @@ def parse(url):
         r'class="td-fact-label">([^<]+)</span>\s*<span class="td-fact-value">([^<]+)', h)}
     og = re.search(r'<meta property="og:title" content="([^"]*)', h)
     places = [html.unescape(p.strip()) for p in re.findall(r'class="td-place-chip"[^>]*>(?:\s*<[^>]+>)*\s*([^<]+)', h)]
-    price = float(pm.group(1)) if pm else float(ld["offers"]["price"])
+    # Sitedeki liste kartı ve JSON-LD aynı değeri kullanır (offers.price + priceCurrency); katalog da BUNU gösterir.
+    # baseAdult sayfanın taban fiyatıdır, kartla aynı olmayabilir (tarih/kampanya) ve para birimi sembolle gelir.
+    off = ld.get("offers") or {}
+    if isinstance(off, list): off = off[0] if off else {}
+    base = float(pm.group(1)) if pm else 0.0
+    try: price = float(off.get("price") or 0)
+    except Exception: price = 0.0
+    cur = (off.get("priceCurrency") or "").upper()
+    if not cur:
+        sm_ = re.search(r"currency:\s*'([^']*)'", h); cur = {"€": "EUR", "$": "USD", "£": "GBP", "₺": "TRY"}.get(sm_.group(1) if sm_ else "", "EUR")
+    if price <= 0: price = base
     return {
         "slug": url.rsplit("/", 1)[-1],
         "title": ld["name"],
         "desc": ld.get("description", ""),
         "image": ld.get("image", ""),
         "destination": (ld.get("location") or {}).get("name", "") or facts.get("Varış (tur yeri)", ""),
-        "price": price,
+        "price": round(price, 2), "cur": cur, "base": base,
         "dates": dates,
         "duration": facts.get("Süre", ""),
         "departure": facts.get("Kalkış noktası", ""),
@@ -71,39 +81,70 @@ def parse(url):
     }
 
 
+def fetch_rates():
+    """Liste kartlarından TL kuru çıkarır: {'EUR': x, 'USD': y} (1 birim kaç TL). Sıralama/filtre için; gösterilen fiyatı etkilemez."""
+    import statistics
+    r = {}
+    for path in ("/yurt-disi-turlari/egzotik-turlar", "/yurt-disi-turlari/avrupa-turlari", "/yurt-disi-turlari"):
+        h = get(BASE + path) or ""
+        for p, tr, c in re.findall(r'data-price="([\d.]+)"\s+data-price-try="([\d.]+)"\s+data-price-currency="(\w+)"', h):
+            if float(p) > 0: r.setdefault(c.upper(), []).append(float(tr) / float(p))
+    return {c: round(statistics.median(v), 4) for c, v in r.items() if v}
+
+
 def main():
-    """Artımlı: sitemap'te lastmod'u değişmeyen turlar önbellekten gelir. Pazar günü veya --full ile hepsi yenilenir."""
-    full = "--full" in sys.argv or date.today().weekday() == 6
+    """Artımlı: sitemap'te lastmod'u değişmeyen turlar önbellekten gelir. Varsayılan: tüm tur sayfaları her gün yenilenir (fiyatlar güncel kalsın); --inc ile artımlı."""
+    full = "--inc" not in sys.argv   # fiyat değişince lastmod değişmeyebiliyor: varsayılan HER ZAMAN tam yenileme
     old, skip = {}, {}
     if OUT.exists():
         old = {t["slug"]: t for t in json.loads(OUT.read_text())["tours"]}
-    if SKIP.exists() and not full:
+    if SKIP.exists():
         skip = json.loads(SKIP.read_text())          # tur olmayan sayfalar: {slug: lastmod}
     sm = get(BASE + "/sitemap.xml")
     ents = [(u, lm) for u, lm in re.findall(r"<loc>([^<]+)</loc>\s*<lastmod>([^<]*)</lastmod>", sm) if u.rstrip("/") != BASE]
     slug_of = lambda u: u.rsplit("/", 1)[-1]
-    todo = [u for u, lm in ents if (full or old.get(slug_of(u), {}).get("lastmod") != lm) and skip.get(slug_of(u)) != lm]
+    # skip yalnız TUR OLMAYAN sayfalar içindir; bilinen bir tur geçici bir hatayla skip'e düşse bile her zaman yeniden denenir
+    # (aksi halde eski fiyat sessizce kalıcı olurdu)
+    todo = [u for u, lm in ents if (full or old.get(slug_of(u), {}).get("lastmod") != lm) and (skip.get(slug_of(u)) != lm or slug_of(u) in old)]
     print(f"{len(ents)} url, {len(todo)} yenilenecek ({'tam' if full else 'artımlı'})", file=sys.stderr)
     lm_of = dict(ents)
-    with ThreadPoolExecutor(10) as ex:
+    with ThreadPoolExecutor(4) as ex:                    # 10 paralel istekte site tur yerine genel liste sayfası dönebiliyor
         res = list(ex.map(parse, todo))
-    failed = [u for u, r in zip(todo, res) if r is None]      # yalnız indirme hataları
-    res2 = {u: parse(u) for u in failed}                # bir tur daha, sırayla
+    # indirme hatası (None) VEYA bilinen bir tur için "tur değil" (False = site yoğunken liste sayfası döndü): sırayla yeniden dene
+    failed = [u for u, r in zip(todo, res) if r is None or (r is False and slug_of(u) in old)]
+    res2 = {}
+    for u in failed:
+        for _ in range(3):
+            r2 = parse(u)
+            if r2: break
+            time.sleep(1.5)
+        res2[u] = r2
+    res = [res2.get(u, r) if (u in res2 and res2[u]) else r for u, r in zip(todo, res)]
+    res2 = {}
     fresh, new_skip = {}, dict(skip)
     for u, r in zip(todo, res):
         r = res2.get(u) if r is None else r
         if r and r["price"] > 0:
             r["lastmod"] = lm_of[u]; fresh[slug_of(u)] = r
-    new_skip.update({slug_of(u): lm_of[u] for u, r in zip(todo, res) if r is False})
+    new_skip.update({slug_of(u): lm_of[u] for u, r in zip(todo, res) if r is False and slug_of(u) not in old})
+    for s in list(new_skip):
+        if s in old: del new_skip[s]                  # eski sürümün hatalı skip kayıtlarını temizle
     tours = []
     for u, lm in ents:
         r = fresh.get(slug_of(u)) or old.get(slug_of(u))   # hata olursa eski kayıt korunur
         if r and r["price"] > 0:
             tours.append(r)
+    stale = [slug_of(u) for u in todo if slug_of(u) in old and slug_of(u) not in fresh]
+    print(f"yenilenemeyen (eski fiyatla kalan) tur: {len(stale)}", file=sys.stderr)
+    if full and len(stale) > 0.03 * max(len(tours), 1):
+        sys.exit(f"{len(stale)} tur yenilenemedi (eski fiyat kalacaktı); önceki veri korunuyor, workflow başarısız sayılsın.")
     if old and len(tours) < 0.7 * len(old):
         sys.exit("Çok az tur okundu, önceki veri korunuyor.")
     SKIP.write_text(json.dumps(new_skip))
-    OUT.write_text(json.dumps({"generated": time.strftime("%Y-%m-%dT%H:%M:%S"), "tours": tours}, ensure_ascii=False))
+    rates = fetch_rates()
+    if not rates and OUT.exists():
+        rates = json.loads(OUT.read_text()).get("rates", {})   # kur alınamazsa eski kurlar korunur
+    OUT.write_text(json.dumps({"generated": time.strftime("%Y-%m-%dT%H:%M:%S"), "rates": rates, "tours": tours}, ensure_ascii=False))
     print(f"{len(tours)} tur yazıldı", file=sys.stderr)
 
 
