@@ -90,7 +90,7 @@ function heroInit() {
   for (const t of [...ALL].sort(() => Math.random() - .5)) { if (!seen.has(t.dest)) { seen.add(t.dest); pics.push(t.img); } if (pics.length === 8) break; }
   $('#heroBg').innerHTML = pics.map(u => `<i style="background-image:url('${esc(u)}')"></i>`).join('');
   const dep = ALL.reduce((a, t) => a + t.dates.length, 0);
-  $('#stats').innerHTML = [[ALL.length, 'Tur programı'], [dep, 'Kalkış tarihi'], [new Set(ALL.map(t => t.dest)).size, 'Destinasyon'], [money(ALL.reduce((a, t) => pv(t) < pv(a) ? t : a)), 'başlangıç fiyatı']]
+  $('#stats').innerHTML = [[ALL.length, 'Tur programı'], [dep, 'Kalkış tarihi'], [new Set(ALL.map(t => t.dest)).size, 'Destinasyon'], [money(ALL.filter(t => (t.cur || 'EUR') !== 'TRY').reduce((a, t) => pv(t) < pv(a) ? t : a)), 'başlangıç fiyatı']]
     .map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
 }
 

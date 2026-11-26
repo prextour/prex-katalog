@@ -81,7 +81,7 @@ def parse(url):
     }
 
 
-def fetch_rates():
+def fetch_rates(tours=()):
     """Liste kartlarından TL kuru çıkarır: {'EUR': x, 'USD': y} (1 birim kaç TL). Sıralama/filtre için; gösterilen fiyatı etkilemez."""
     import statistics
     r = {}
@@ -89,7 +89,16 @@ def fetch_rates():
         h = get(BASE + path) or ""
         for p, tr, c in re.findall(r'data-price="([\d.]+)"\s+data-price-try="([\d.]+)"\s+data-price-currency="(\w+)"', h):
             if float(p) > 0: r.setdefault(c.upper(), []).append(float(tr) / float(p))
-    return {c: round(statistics.median(v), 4) for c, v in r.items() if v}
+    rates = {c: round(statistics.median(v), 4) for c, v in r.items() if v}
+    # listede görünmeyen para birimleri: TRY = 1; diğerleri o birimdeki bir turun sayfasındaki "≈ N ₺" ipucundan
+    for c in {x.get("cur") for x in tours} - set(rates) - {None, ""}:
+        if c == "TRY": rates["TRY"] = 1.0; continue
+        for x in [y for y in tours if y.get("cur") == c][:5]:
+            h = get(BASE + "/turlar/" + x["slug"]) or get(BASE + "/" + x["slug"]) or ""
+            m = re.search(r'data-cta-start-price="([\d.]+)"', h); tl = re.search(r"≈\s*([\d.]+)\s*₺", h)
+            if m and tl and float(m.group(1)) > 0:
+                rates[c] = round(float(tl.group(1).replace(".", "")) / float(m.group(1)), 4); break
+    return rates
 
 
 def main():
@@ -141,7 +150,7 @@ def main():
     if old and len(tours) < 0.7 * len(old):
         sys.exit("Çok az tur okundu, önceki veri korunuyor.")
     SKIP.write_text(json.dumps(new_skip))
-    rates = fetch_rates()
+    rates = fetch_rates(tours)
     if not rates and OUT.exists():
         rates = json.loads(OUT.read_text()).get("rates", {})   # kur alınamazsa eski kurlar korunur
     OUT.write_text(json.dumps({"generated": time.strftime("%Y-%m-%dT%H:%M:%S"), "rates": rates, "tours": tours}, ensure_ascii=False))
