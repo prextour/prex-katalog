@@ -120,9 +120,18 @@ def fetch_cats(sm):
                     j = json.loads(m)
                 except Exception:
                     continue
-                items = j.get("itemListElement") or [x for g in (j.get("@graph") or []) for x in (g.get("itemListElement") or [])]
+                items = []
+                for node in (j if isinstance(j, list) else [j]):
+                    if not isinstance(node, dict):
+                        continue
+                    items += node.get("itemListElement") or []
+                    for g in (node.get("@graph") or []):
+                        if isinstance(g, dict):
+                            items += g.get("itemListElement") or []
                 for e in items:
-                    u = e.get("url") or (e.get("item") or {}).get("url")
+                    if not isinstance(e, dict):
+                        continue
+                    u = e.get("url") or ((e.get("item") or {}).get("url") if isinstance(e.get("item"), dict) else None)
                     if u:
                         sl = u.rstrip("/").rsplit("/", 1)[-1]
                         if sl not in seen and sl not in new:
