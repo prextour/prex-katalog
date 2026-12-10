@@ -1,7 +1,6 @@
 name: Katalog verisini güncelle
 on:
-  schedule:
-    - cron: "0 */4 * * *"    # 4 saatte bir (TR 03:00, 07:00, 11:00, 15:00, 19:00, 23:00)
+  # zamanlama yalnız prex-zamanlayici Worker'dan (10 Ara 2026: çift çalışma ve dakika kotası)
   workflow_dispatch:
 permissions:
   contents: write
