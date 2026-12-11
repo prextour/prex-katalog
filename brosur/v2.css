@@ -49,7 +49,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--g2);outline-offset:
 @media(max-width:1020px){nav .nm{gap:9px}nav .nm a{letter-spacing:.5px}}
 
 /* Yeni tıklanabilir alanlar */
-.cl li,.tadk,.tk{position:relative}
+.cl li,.tadk,.tk,.mk{position:relative}
+.mk{cursor:pointer}
 .li-link,.card-link{position:absolute;inset:0;z-index:4}
 .li-link:focus-visible,.card-link:focus-visible{outline:2px solid var(--g2);outline-offset:-3px}
 .tadk,.tk{cursor:pointer}

@@ -133,6 +133,16 @@ def svc_sub(m):
     return m.group(0) + f'<a class="card-link" href="{href}"{ext} aria-label="Turları gör"></a>'
 s = re.sub(r'<div class="tk rev d\d">', svc_sub, s)
 
+# 7b) Marka Ailesi kutuları (Tour, MICE, Fuar, Elite) — 11.12.2026
+mk = iter([(SITE, "PREX Tour"), ("https://prexmice.com/", "PREX MICE"),
+           ("https://prexmice.com/yurt-disi-fuar-gezisi-organizasyonu/", "PREX Fuar"), ("#elite", "PREX Elite")])
+def mk_sub(m):
+    href, ad = next(mk)
+    ext = "" if href.startswith("#") else ' target="_blank" rel="noopener"'
+    return m.group(0) + f'<a class="card-link" href="{href}"{ext} aria-label="{ad}"></a>'
+s, nmk = re.subn(r'<div class="mk rev d\d">', mk_sub, s)
+assert nmk == 4, f"Marka Ailesi kutuları: {nmk}"
+
 s = s.replace('<li><div class="cd"></div>', f'<li><a class="li-link" href="{CRUISE}" target="_blank" rel="noopener" aria-label="Cruise turları"></a><div class="cd"></div>')
 
 tad = iter([SITE + "yurt-disi-turlari/italya-turlari", SITE + "yurt-disi-turlari/uzak-dogu-turlari", SITE + "yurt-disi-turlari/dubai-turlari", SITE + "yurt-disi-turlari/benelux-paris-turlari"])

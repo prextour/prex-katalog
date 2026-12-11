@@ -505,7 +505,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--g2);outline-offset:
 @media(max-width:1020px){nav .nm{gap:9px}nav .nm a{letter-spacing:.5px}}
 
 /* Yeni tıklanabilir alanlar */
-.cl li,.tadk,.tk{position:relative}
+.cl li,.tadk,.tk,.mk{position:relative}
+.mk{cursor:pointer}
 .li-link,.card-link{position:absolute;inset:0;z-index:4}
 .li-link:focus-visible,.card-link:focus-visible{outline:2px solid var(--g2);outline-offset:-3px}
 .tadk,.tk{cursor:pointer}
@@ -606,10 +607,10 @@ a.badge:hover{background:rgba(0,191,202,.14);border-color:var(--a2)}
 <div class="rev" style="margin-top:56px;">
 <div class="etk"><span aria-label="PREX" class="prex-word">PR<span class="prex-e" role="img" aria-label="E">E</span>X</span> Marka Ailesi</div>
 <div class="mg">
-<div class="mk rev d1"><div class="mkn"><span aria-label="PREX" class="prex-word">PR<span class="prex-e" role="img" aria-label="E">E</span>X</span> Tour</div><div class="mkd"><span lang="en">Premium</span> &amp; <span lang="en">Exclusive</span> yurt içi/yurt dışı tur hizmetleri</div></div>
-<div class="mk rev d2"><div class="mkn"><span aria-label="PREX" class="prex-word">PR<span class="prex-e" role="img" aria-label="E">E</span>X</span> MICE</div><div class="mkd">Kurumsal toplantı, kongre &amp; etkinlik organizasyonu</div></div>
-<div class="mk rev d3"><div class="mkn"><span aria-label="PREX" class="prex-word">PR<span class="prex-e" role="img" aria-label="E">E</span>X</span> Fuar</div><div class="mkd">Yurt dışı fuar katılım &amp; organizasyon hizmetleri</div></div>
-<div class="mk rev d4"><div class="mkn"><span aria-label="PREX" class="prex-word">PR<span class="prex-e" role="img" aria-label="E">E</span>X</span> <span lang="en">Elite</span></div><div class="mkd">VIP &amp; seçkin seyahat deneyimleri</div></div>
+<div class="mk rev d1"><a class="card-link" href="https://www.prextour.com/" target="_blank" rel="noopener" aria-label="PREX Tour"></a><div class="mkn"><span aria-label="PREX" class="prex-word">PR<span class="prex-e" role="img" aria-label="E">E</span>X</span> Tour</div><div class="mkd"><span lang="en">Premium</span> &amp; <span lang="en">Exclusive</span> yurt içi/yurt dışı tur hizmetleri</div></div>
+<div class="mk rev d2"><a class="card-link" href="https://prexmice.com/" target="_blank" rel="noopener" aria-label="PREX MICE"></a><div class="mkn"><span aria-label="PREX" class="prex-word">PR<span class="prex-e" role="img" aria-label="E">E</span>X</span> MICE</div><div class="mkd">Kurumsal toplantı, kongre &amp; etkinlik organizasyonu</div></div>
+<div class="mk rev d3"><a class="card-link" href="https://prexmice.com/yurt-disi-fuar-gezisi-organizasyonu/" target="_blank" rel="noopener" aria-label="PREX Fuar"></a><div class="mkn"><span aria-label="PREX" class="prex-word">PR<span class="prex-e" role="img" aria-label="E">E</span>X</span> Fuar</div><div class="mkd">Yurt dışı fuar katılım &amp; organizasyon hizmetleri</div></div>
+<div class="mk rev d4"><a class="card-link" href="#elite" aria-label="PREX Elite"></a><div class="mkn"><span aria-label="PREX" class="prex-word">PR<span class="prex-e" role="img" aria-label="E">E</span>X</span> <span lang="en">Elite</span></div><div class="mkd">VIP &amp; seçkin seyahat deneyimleri</div></div>
 </div>
 </div>
 </div>
