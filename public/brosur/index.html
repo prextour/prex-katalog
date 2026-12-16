@@ -1039,5 +1039,6 @@ document.querySelectorAll('.rev,.rl,.rr').forEach(el=>obs.observe(el));
 window.addEventListener('scroll',()=>{document.getElementById('nav').style.boxShadow=window.scrollY>50?'0 4px 30px rgba(0,0,0,.55)':'none';});
 </script>
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script>(function(){try{var q=new URLSearchParams(location.search),k=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','fbclid'],p={},n=0;k.forEach(function(x){var v=q.get(x);if(v){p[x]=v;n++}});if(n)sessionStorage.setItem('prexUtm',JSON.stringify(p));else p=JSON.parse(sessionStorage.getItem('prexUtm')||'{}');if(!Object.keys(p).length)return;document.querySelectorAll('a[href*="prextour.com"]').forEach(function(a){try{var u=new URL(a.href);if(!/(^|\.)prextour\.com$/.test(u.hostname)||u.hostname.indexOf('katalog.')===0)return;for(var x in p)if(!u.searchParams.has(x))u.searchParams.set(x,p[x]);a.href=u.toString()}catch(e){}})}catch(e){}})();</script>
 </body>
 </html>

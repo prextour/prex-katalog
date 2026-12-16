@@ -99,6 +99,9 @@ s = re.sub(r'(</svg> Tüm Programlar için WhatsApp\'tan Yazın</a>)',
 # 8) Yıl
 s = s.replace("© 2025 PrΞx Travel Group", '© <span id="yr">2026</span> Prex Travel Group')
 s = s.replace("</body>", "<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>\n</body>")
+# Gelen UTM/gclid/fbclid parametrelerini prextour.com linklerine taşı: kısa linkle gelen ziyaretçi siteye geçince chatbot canlı izlemede kaynağıyla görünür.
+UTM_JS = "<script>(function(){try{var q=new URLSearchParams(location.search),k=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','fbclid'],p={},n=0;k.forEach(function(x){var v=q.get(x);if(v){p[x]=v;n++}});if(n)sessionStorage.setItem('prexUtm',JSON.stringify(p));else p=JSON.parse(sessionStorage.getItem('prexUtm')||'{}');if(!Object.keys(p).length)return;document.querySelectorAll('a[href*=\"prextour.com\"]').forEach(function(a){try{var u=new URL(a.href);if(!/(^|\\.)prextour\\.com$/.test(u.hostname)||u.hostname.indexOf('katalog.')===0)return;for(var x in p)if(!u.searchParams.has(x))u.searchParams.set(x,p[x]);a.href=u.toString()}catch(e){}})}catch(e){}})();</script>"
+s = s.replace("</body>", UTM_JS + "\n</body>")
 
 # 9) <head>: JS işareti, sosyal paylaşım, favicon
 head_add = f'''<script>document.documentElement.classList.add('js')</script>
