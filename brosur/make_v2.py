@@ -69,11 +69,11 @@ it2 = iter(tak)
 def tak_sub(m):
     return f'<a class="tak-cta" href="{next(it2)}" target="_blank" rel="noopener">Güncel Turları Gör →</a>'
 s = re.sub(r'<a class="tak-cta" href="[^"]*" target="_blank">Bilgi Al →</a>', tak_sub, s)
-# 18.12.2026: sezon kartları yeniden: İlkbahar Japonya, Yaz Yunanistan + İtalya, Kış Lapland (cruise çıktı)
+# 18.12.2026: sezon kartları yeniden: İlkbahar Japonya, Yaz İtalya, Sonbahar Bali, Kış Lapland (cruise çıktı)
 TAK = [
     ("🌸", "İlkbahar", "🇯🇵 Japonya", "Sakura Dönemi Japonya Turları", "Kiraz çiçeği sezonu · Tokyo · Kyoto · Osaka", JAPAN),
-    ("☀️", "Yaz", "🇬🇷 Yunanistan", "Selanik · Atina Turları", "Ege kıyıları ve antik rotalar", SITE + "yurt-disi-turlari/yunanistan-turlari"),
     ("☀️", "Yaz", "🇮🇹 İtalya", "Roma · Floransa · Venedik", "Premium · Grup &amp; Bireysel", SITE + "yurt-disi-turlari/italya-turlari"),
+    ("🍂", "Sonbahar", "🇮🇩 Bali", "Bali Turları", "Eylül–Ekim kuru sezon · Ubud · Tapınaklar · Plajlar", SITE + "vizesiz-turlar/bali-turlari"),
     ("❄️", "Kış", "🇫🇮 Lapland", "Kuzey Işıkları &amp; Lapland Turları", "Rovaniemi · Noel Baba Köyü · Finlandiya &amp; Norveç", SITE + "temalara-gore-turlar/kuzey-isiklari-lapland-turlari"),
 ]
 _tak_html = '<div class="tak-g">\n' + "".join(
@@ -134,6 +134,9 @@ SITE_BTN = '<a class="sitef" href="https://www.prextour.com/" target="_blank" re
 # Üst menü logosu prextour.com ana sayfasına gider
 s, _n = re.subn(r'(<nav id="nav">\s*)(<img [^>]*class="nl"[^>]*/?>)', r'\1<a class="nlk" href="https://www.prextour.com/" target="_blank" rel="noopener" aria-label="prextour.com ana sayfa">\2</a>', s, count=1)
 assert _n == 1, "nav logosu bulunamadı"
+# 18.12.2026: cruise öne çıkarılmıyor (az tur): Cruise bölümü ve giriş etiketi kaldırıldı
+s, _n = re.subn(r'<!-- CRUISE -->.*?<div class="s2"></div>\s*(?=<!-- TAD)', '', s, count=1, flags=re.S)
+assert _n == 1, "cruise bölümü bulunamadı"
 IG_BTN = '<a class="igf" href="https://www.instagram.com/prextour/" target="_blank" rel="noopener" aria-label="PREXTOUR Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="#fff" stroke="none"/></svg></a><div class="igb">Instagram\'da takip edin</div>'
 s = s.replace("</body>", SITE_BTN + "\n" + IG_BTN + "\n" + UTM_JS + "\n</body>")
 
@@ -161,6 +164,8 @@ def chip(m):
     ext = "" if href.startswith("#") else ' target="_blank" rel="noopener"'
     return f'<a class="{cls}"{lang} href="{href}"{ext}>{txt}</a>'
 s = re.sub(r'<div class="(badge(?: enfix)?)"( lang="en")?>(.*?)</div>', chip, s, flags=re.S)
+s, _n = re.subn(r'<a class="badge[^"]*"[^>]*href="[^"]*cruise-turlari"[^>]*>.*?</a>\s*', '', s, count=1, flags=re.S)
+assert _n == 1, "cruise etiketi bulunamadı"
 
 svc = iter([EXCL, UYGUN, OZEL, "#elite"])
 def svc_sub(m):
