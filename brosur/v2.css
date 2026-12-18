@@ -88,3 +88,4 @@ a.badge:hover{background:rgba(0,191,202,.14);border-color:var(--a2)}
 .igf:hover+.igb{opacity:1}
 @media (max-width:600px){.sitef{left:calc(50% - 30px)}.igf{width:48px;height:48px;right:30px;bottom:13px}.igf svg{width:24px;height:24px}.igb{display:none}}
 @media print{.igf,.igb{display:none}}
+.nlk{display:inline-flex;align-items:center;line-height:0}
