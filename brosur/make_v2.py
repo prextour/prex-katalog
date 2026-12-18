@@ -14,6 +14,7 @@ SITE = "https://www.prextour.com/"
 CRUISE = SITE + "yurt-disi-turlari/cruise-turlari"
 JAPAN = SITE + "vizesiz-turlar/japonya-kore-turlari"
 EXCL = SITE + "yurt-disi-turlari/exclusive-yurt-disi-turlari"
+ELITE = SITE + "prex-elite"   # 18.12.2026 yayına giren PREX Elite sayfası
 UYGUN = SITE + "yurt-disi-turlari/uygun-fiyatli-turlar"   # ECO -> Uygun Fiyatlı Turlar
 OZEL = SITE + "yurt-disi-turlari/egzotik-turlar"   # Balayı -> Egzotik Turlar
 WA = "https://wa.me/905383407739"
@@ -167,13 +168,13 @@ def chip(m):
     cls, lang, txt = m.group(1), m.group(2) or "", m.group(3)
     t = re.sub(r"<[^>]+>", "", txt).strip().upper()
     href = {"EXCLUSIVE": EXCL, "CRUISE": CRUISE, "BALAYI": OZEL, "ECO TURLAR": UYGUN, "PREMIUM": SITE + "populer-turlar"}.get(t)
-    if "ELITE" in t: href = "#elite"
+    if "ELITE" in t: href = ELITE
     if not href: return m.group(0)
     ext = "" if href.startswith("#") else ' target="_blank" rel="noopener"'
     return f'<a class="{cls}"{lang} href="{href}"{ext}>{txt}</a>'
 s = re.sub(r'<div class="(badge(?: enfix)?)"( lang="en")?>(.*?)</div>', chip, s, flags=re.S)
 
-svc = iter([EXCL, UYGUN, OZEL, "#elite"])
+svc = iter([EXCL, UYGUN, OZEL, ELITE])
 def svc_sub(m):
     href = next(svc)
     if not href: return m.group(0)
@@ -181,9 +182,14 @@ def svc_sub(m):
     return m.group(0) + f'<a class="card-link" href="{href}"{ext} aria-label="Turları gör"></a>'
 s = re.sub(r'<div class="tk rev d\d">', svc_sub, s)
 
+# Elite bölümü sonuna sayfa bağlantısı
+_e = '<div class="elq">"Konfor bir tercih değil, bir standart."</div>'
+assert s.count(_e) == 1
+s = s.replace(_e, _e + f'\n<a class="elcta" href="{ELITE}" target="_blank" rel="noopener">PREX Elite Sayfasını İnceleyin →</a>')
+
 # 7b) Marka Ailesi kutuları (Tour, MICE, Fuar, Elite) — 11.12.2026
 mk = iter([(SITE, "PREX Tour"), ("https://prexmice.com/", "PREX MICE"),
-           ("https://prexmice.com/yurt-disi-fuar-gezisi-organizasyonu/", "PREX Fuar"), ("#elite", "PREX Elite")])
+           ("https://prexmice.com/yurt-disi-fuar-gezisi-organizasyonu/", "PREX Fuar"), (ELITE, "PREX Elite")])
 def mk_sub(m):
     href, ad = next(mk)
     ext = "" if href.startswith("#") else ' target="_blank" rel="noopener"'

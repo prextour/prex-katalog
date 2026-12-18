@@ -89,3 +89,5 @@ a.badge:hover{background:rgba(0,191,202,.14);border-color:var(--a2)}
 @media (max-width:600px){.sitef{left:calc(50% - 30px)}.igf{width:48px;height:48px;right:30px;bottom:13px}.igf svg{width:24px;height:24px}.igb{display:none}}
 @media print{.igf,.igb{display:none}}
 .nlk{display:inline-flex;align-items:center;line-height:0}
+.elcta{display:inline-block;margin-top:22px;padding-bottom:5px;font-family:Montserrat,sans-serif;font-size:11px;font-weight:600;letter-spacing:2.4px;text-transform:uppercase;color:var(--g2);text-decoration:none;border-bottom:1px solid rgba(232,168,53,.5);transition:letter-spacing .25s}
+.elcta:hover{letter-spacing:3px}
