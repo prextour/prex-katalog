@@ -537,6 +537,13 @@ a.badge:hover{background:rgba(0,191,202,.14);border-color:var(--a2)}
 .sitef b{font-weight:700;color:var(--g2);letter-spacing:.6px;text-transform:none}
 @media (max-width:600px){.sitef{bottom:16px;font-size:11px;letter-spacing:1.2px;padding:11px 18px 11px 14px}}
 @media print{.sitef{display:none}}
+.igf{position:fixed;bottom:22px;right:26px;z-index:9999;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(214,36,159,.45);text-decoration:none;transition:transform .3s}
+.igf:hover{transform:scale(1.12)}
+.igf svg{width:28px;height:28px}
+.igb{position:fixed;bottom:28px;right:92px;z-index:9999;background:var(--k);color:#fff;font-size:10px;padding:7px 13px;pointer-events:none;opacity:0;transition:opacity .3s;white-space:nowrap;border-left:2px solid #d6249f}
+.igf:hover+.igb{opacity:1}
+@media (max-width:600px){.sitef{left:calc(50% - 30px)}.igf{width:48px;height:48px;right:30px;bottom:13px}.igf svg{width:24px;height:24px}.igb{display:none}}
+@media print{.igf,.igb{display:none}}
 </style>
 <link rel="preload" as="image" href="img/01.webp">
 </head>
@@ -1048,6 +1055,7 @@ window.addEventListener('scroll',()=>{document.getElementById('nav').style.boxSh
 </script>
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
 <a class="sitef" href="https://www.prextour.com/" target="_blank" rel="noopener" aria-label="prextour.com sitesine git"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3z"/></svg>Tüm turlar <b>prextour.com</b></a>
+<a class="igf" href="https://www.instagram.com/prextour/" target="_blank" rel="noopener" aria-label="PREXTOUR Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="#fff" stroke="none"/></svg></a><div class="igb">Instagram'da takip edin</div>
 <script>(function(){try{var q=new URLSearchParams(location.search),k=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','fbclid'],p={},n=0;k.forEach(function(x){var v=q.get(x);if(v){p[x]=v;n++}});if(n)sessionStorage.setItem('prexUtm',JSON.stringify(p));else p=JSON.parse(sessionStorage.getItem('prexUtm')||'{}');if(!Object.keys(p).length)return;document.querySelectorAll('a[href*="prextour.com"]').forEach(function(a){try{var u=new URL(a.href);if(!/(^|\.)prextour\.com$/.test(u.hostname)||u.hostname.indexOf('katalog.')===0)return;for(var x in p)if(!u.searchParams.has(x))u.searchParams.set(x,p[x]);a.href=u.toString()}catch(e){}})}catch(e){}})();</script>
 </body>
 </html>

@@ -81,3 +81,10 @@ a.badge:hover{background:rgba(0,191,202,.14);border-color:var(--a2)}
 .sitef b{font-weight:700;color:var(--g2);letter-spacing:.6px;text-transform:none}
 @media (max-width:600px){.sitef{bottom:16px;font-size:11px;letter-spacing:1.2px;padding:11px 18px 11px 14px}}
 @media print{.sitef{display:none}}
+.igf{position:fixed;bottom:22px;right:26px;z-index:9999;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(214,36,159,.45);text-decoration:none;transition:transform .3s}
+.igf:hover{transform:scale(1.12)}
+.igf svg{width:28px;height:28px}
+.igb{position:fixed;bottom:28px;right:92px;z-index:9999;background:var(--k);color:#fff;font-size:10px;padding:7px 13px;pointer-events:none;opacity:0;transition:opacity .3s;white-space:nowrap;border-left:2px solid #d6249f}
+.igf:hover+.igb{opacity:1}
+@media (max-width:600px){.sitef{left:calc(50% - 30px)}.igf{width:48px;height:48px;right:30px;bottom:13px}.igf svg{width:24px;height:24px}.igb{display:none}}
+@media print{.igf,.igb{display:none}}
