@@ -37,10 +37,24 @@ s = re.sub(r'<span class="__cf_email__"[^>]*>.*?</span>', MAIL, s, flags=re.S)
 s = re.sub(r'<script data-cfasync="false" src="/cdn-cgi/scripts/[^"]*"></script>', '', s)
 
 # 3) Kampanya kartları: sabit fiyat kaldırıldı -> katalog / WhatsApp
+# 18.12.2026: kartlar Uzak Doğu (çok satılan) / Vizesiz / Avrupa (erken rezervasyon) oldu
+UZAK = SITE + "yurt-disi-turlari/uzak-dogu-turlari"
+VIZESIZ = SITE + "vizesiz-turlar/tum-vizesiz-turlar"
+AVRUPA = SITE + "yurt-disi-turlari/avrupa-turlari"
+for a, b in [
+    ('<div class="ki">🌊</div>\n<div class="kt">Akdeniz Cruise Turu</div>\n<p class="kd">7 gece 8 gün · İtalya · Yunanistan · Hırvatistan · Her şey dahil kabinler.</p>',
+     '<div class="ki">🏯</div>\n<div class="kt">Uzak Doğu Turları</div>\n<p class="kd">Japonya · Kore · Çin · Tayland · Vietnam · Bali · Rehberli turlar.</p>'),
+    ('<div class="kb yeni">✨ Yeni Sezon</div>\n<div class="ki">🌸</div>\n<div class="kt">Japonya Sakura Turu</div>\n<p class="kd">Japonya\'nın kiraz çiçeği sezonu · Tokyo · Kyoto · Osaka · Exclusive program.</p>',
+     '<div class="kb yeni">🛂 Vizesiz</div>\n<div class="ki">🌍</div>\n<div class="kt">Vizesiz Turlar</div>\n<p class="kd">Vize derdi olmadan · Tayland · Bali · Fas · Balkanlar · Kapıda ve e-vizeli rotalar.</p>'),
+    ('<div class="ki">🏝️</div>\n<div class="kt">Kıbrıs Paketi</div>\n<p class="kd">Vizesiz · 5 gece 6 gün · 4-5 yıldızlı otel · Aile, çift ve grup paketleri.</p>',
+     '<div class="ki">🏰</div>\n<div class="kt">Avrupa Turları</div>\n<p class="kd">İtalya · Fransa · İspanya · Orta Avrupa · Benelüks · Erken kayıtla yerinizi ayırtın.</p>'),
+]:
+    assert s.count(a) == 1, a[:40]
+    s = s.replace(a, b)
 camp = [
-    ("Akdeniz Cruise Turu", "Güncel fiyat ve tarihler <small>cruise turlarında</small>", "Cruise Turlarını Gör →", CRUISE),
-    ("Japonya Sakura Turu", "Güncel fiyat ve tarihler <small>Japonya turlarında</small>", "Japonya Turlarını Gör →", JAPAN),
-    ("Kıbrıs Paketi", "Güncel fiyat için <small>WhatsApp'tan sorun</small>", "WhatsApp ile Sor →", wa("Kıbrıs Paketi hakkında güncel fiyat ve tarih bilgisi almak istiyorum.")),
+    ("Uzak Doğu Turları", "Güncel fiyat ve tarihler <small>Uzak Doğu turlarında</small>", "Uzak Doğu Turlarını Gör →", UZAK),
+    ("Vizesiz Turlar", "Güncel fiyat ve tarihler <small>vizesiz turlarda</small>", "Vizesiz Turları Gör →", VIZESIZ),
+    ("Avrupa Turları", "Erken rezervasyon <small>Avrupa turlarında</small>", "Avrupa Turlarını Gör →", AVRUPA),
 ]
 it = iter(camp)
 def camp_sub(m):
