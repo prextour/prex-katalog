@@ -86,6 +86,9 @@ assert _n == 1, "sezon kartları bulunamadı"
 
 # 5) Destinasyon kartları tıklanabilir (kartın tamamını kaplayan bağlantı)
 # 18.12.2026: Kıbrıs kartı -> Vizesiz Turlar (tüm vizesiz turlar)
+s, _n = re.subn(r'(<img alt="Kıbrıs Turları Vizesiz"[^>]*?src=")data:image/[a-z]+;base64,[A-Za-z0-9+/=]+',
+    lambda m: m.group(1) + "gorsel/vizesiz.webp", s, count=1)
+assert _n == 1, "Kıbrıs görseli bulunamadı"   # görsel: prextour.com tüm vizesiz turlar kapağı (Tayland tapınağı)
 for a, b in [('<img alt="Kıbrıs Turları Vizesiz"', '<img alt="Vizesiz Turlar"'),
              ('<div class="bf">🇨🇾</div><div class="bt">Kıbrıs Turları</div>', '<div class="bf">🌍</div><div class="bt">Vizesiz Turlar</div>')]:
     assert s.count(a) == 1, a
@@ -239,6 +242,9 @@ IMG = PUBLIC.parent / "img"
 if IMG.exists(): shutil.rmtree(IMG)
 IMG.mkdir(parents=True)
 for i in sorted(used): shutil.copy(WEBP / f"{i:02d}.webp", IMG / f"{i:02d}.webp")
+GOR = Path(__file__).parent / "gorsel"   # broşüre sonradan eklenen görseller (V1'de yok)
+pub = re.sub(r'<img ([^>]*?)src="gorsel/', r'<img \1loading="lazy" decoding="async" src="img/', pub)
+for f in GOR.glob("*.webp"): shutil.copy(f, IMG / f.name)
 PUBLIC.parent.mkdir(parents=True, exist_ok=True)
 RD = PUBLIC.parent / "ref"
 if RD.exists(): shutil.rmtree(RD)
@@ -251,6 +257,7 @@ def inline(m):
     return "data:image/webp;base64," + base64.b64encode((WEBP / f"{i:02d}.webp").read_bytes()).decode()
 single = re.sub(r'data:image/[a-z+]+;base64,([A-Za-z0-9+/=]+)', inline, s)
 single = re.sub(r'src="ref/(r\d+\.webp)"', lambda m: "src=\"data:image/webp;base64," + base64.b64encode((REFD / m.group(1)).read_bytes()).decode() + "\"", single)
+single = re.sub(r'src="gorsel/([\w.-]+\.webp)"', lambda m: "src=\"data:image/webp;base64," + base64.b64encode((GOR / m.group(1)).read_bytes()).decode() + "\"", single)
 OUT.write_text(single, encoding="utf8")
 print("ayrı görsel:", len(used), "dosya,", sum((IMG / f"{i:02d}.webp").stat().st_size for i in used) // 1024, "KB | index.html:", PUBLIC.stat().st_size // 1024, "KB")
 print("tek dosya sürüm:", OUT.name, round(OUT.stat().st_size / 1024), "KB")
