@@ -69,6 +69,20 @@ it2 = iter(tak)
 def tak_sub(m):
     return f'<a class="tak-cta" href="{next(it2)}" target="_blank" rel="noopener">Güncel Turları Gör →</a>'
 s = re.sub(r'<a class="tak-cta" href="[^"]*" target="_blank">Bilgi Al →</a>', tak_sub, s)
+# 18.12.2026: sezon kartları yeniden: İlkbahar Japonya, Yaz Yunanistan + İtalya, Kış Lapland (cruise çıktı)
+TAK = [
+    ("🌸", "İlkbahar", "🇯🇵 Japonya", "Sakura Dönemi Japonya Turları", "Kiraz çiçeği sezonu · Tokyo · Kyoto · Osaka", JAPAN),
+    ("☀️", "Yaz", "🇬🇷 Yunanistan", "Selanik · Atina Turları", "Ege kıyıları ve antik rotalar", SITE + "yurt-disi-turlari/yunanistan-turlari"),
+    ("☀️", "Yaz", "🇮🇹 İtalya", "Roma · Floransa · Venedik", "Premium · Grup &amp; Bireysel", SITE + "yurt-disi-turlari/italya-turlari"),
+    ("❄️", "Kış", "🇫🇮 Lapland", "Kuzey Işıkları &amp; Lapland Turları", "Rovaniemi · Noel Baba Köyü · Finlandiya &amp; Norveç", SITE + "temalara-gore-turlar/kuzey-isiklari-lapland-turlari"),
+]
+_tak_html = '<div class="tak-g">\n' + "".join(
+    f'<div class="tak-k rev d{n}">\n<div class="tak-sezon"><div class="tak-ico">{ic}</div><div class="tak-lbl">{lb}</div></div>\n'
+    f'<div class="tak-body">\n<div class="tak-dest">{de}</div>\n<div class="tak-tur">{tu}</div>\n<div class="tak-det">{dt}</div>\n'
+    f'<a class="tak-cta" href="{hr}" target="_blank" rel="noopener">Güncel Turları Gör →</a>\n</div>\n</div>\n'
+    for n, (ic, lb, de, tu, dt, hr) in enumerate(TAK, 1)) + '</div>\n'
+s, _n = re.subn(r'<div class="tak-g">.*?</div>\s*(?=<div class="rev" style="text-align:center;margin-top:36px;">)', lambda m: _tak_html, s, count=1, flags=re.S)
+assert _n == 1, "sezon kartları bulunamadı"
 
 # 5) Destinasyon kartları tıklanabilir (kartın tamamını kaplayan bağlantı)
 bk = [("Kıbrıs Turları", wa("Kıbrıs turları hakkında bilgi almak istiyorum.")),   # sitede Kıbrıs kategorisi yok
